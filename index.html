@@ -17,14 +17,16 @@
             theme: {
                 extend: {
                     colors: {
-                        emeraldRoyal: '#0A3622',
-                        emeraldDeep: '#062417',
-                        emeraldSoft: '#124D33',
-                        gold: '#C9A227',
-                        goldLight: '#E5C663',
-                        goldPale: '#F8F1DA',
-                        ivory: '#FAF7F0',
-                        ivoryWarm: '#F2ECE1',
+                        wineRoyal: '#4A192C',
+                        wineDeep: '#2E0E1B',
+                        wineSoft: '#6B273F',
+                        roseGold: '#C88A65',
+                        gold: '#D4AF37',
+                        goldLight: '#F0D58C',
+                        goldPale: '#FBF3EC',
+                        ivory: '#FFF9F6',
+                        ivoryWarm: '#F7ECE6',
+                        charcoal: '#231F20',
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -37,22 +39,22 @@
     </script>
     <style>
         body {
-            background-color: #FAF7F0;
-            color: #1A2421;
+            background-color: #FFF9F6;
+            color: #231F20;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
-        /* Subtle luxury jaali pattern overlay */
+        /* Subtle luxury jaali pattern overlay in rose gold & plum */
         .bg-jaali {
-            background-image: radial-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 1px),
-                              radial-gradient(rgba(10, 54, 34, 0.04) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px),
+                              radial-gradient(rgba(74, 25, 44, 0.06) 1px, transparent 1px);
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
         }
         /* Custom scrollbar */
         ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: #FAF7F0; }
-        ::-webkit-scrollbar-thumb { background: #C9A227; border-radius: 9999px; }
+        ::-webkit-scrollbar-track { background: #FFF9F6; }
+        ::-webkit-scrollbar-thumb { background: #C88A65; border-radius: 9999px; }
         /* Scanning animation for AI Virtual Try-On */
         @keyframes scanLine {
             0% { top: 0%; opacity: 0; }
@@ -65,78 +67,79 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, transparent, #C9A227, #E5C663, #0A3622, transparent);
-            box-shadow: 0 0 22px 6px rgba(201, 162, 39, 0.75);
+            background: linear-gradient(90deg, transparent, #C88A65, #D4AF37, #4A192C, transparent);
+            box-shadow: 0 0 22px 6px rgba(200, 138, 101, 0.75);
             animation: scanLine 1.8s ease-in-out infinite;
             pointer-events: none;
         }
         .tab-active {
-            color: #0A3622;
-            border-bottom: 2px solid #C9A227;
-            font-weight: 600;
+            color: #4A192C;
+            border-bottom: 2px solid #C88A65;
+            font-weight: 700;
         }
-        /* Hide scrollbar on filter pills row */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .star-btn { cursor: pointer; transition: transform 0.12s ease; }
+        .star-btn:hover { transform: scale(1.2); }
     </style>
 </head>
-<body class="bg-ivory text-slate-900 antialiased">
+<body class="bg-ivory text-charcoal antialiased">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-emeraldDeep text-goldPale text-xs sm:text-sm py-2 px-4 text-center tracking-wide border-b border-gold/25">
-        <span class="font-medium">✨ Free Professional Dry Cleaning & Steam-Pressing on every order</span>
-        <span class="hidden sm:inline mx-2 text-gold">•</span>
-        <span class="hidden sm:inline">Insured Delivery across Karachi, Lahore, Islamabad & nationwide</span>
+    <div class="bg-wineDeep text-goldPale text-xs sm:text-sm py-2 px-4 text-center tracking-wide border-b border-roseGold/30">
+        <span class="font-medium">✨ Save up to 90% vs buying • Free Professional Dry Cleaning on every rental</span>
+        <span class="hidden sm:inline mx-2 text-roseGold">•</span>
+        <span class="hidden sm:inline">Insured Delivery across Karachi, Lahore, Islamabad, Sukkur, Khairpur & nationwide</span>
     </div>
 
     <!-- Header & Navigation -->
-    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-roseGold/25 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-3">
                 <!-- Brand Logo -->
                 <button onclick="switchSection('explore')" class="flex items-center gap-3 text-left shrink-0 group">
-                    <div class="w-10 h-10 rounded-full bg-emeraldRoyal border border-gold flex items-center justify-center shadow-md group-hover:scale-105 transition">
-                        <span class="font-serif text-gold text-xl font-bold">P</span>
+                    <div class="w-10 h-10 rounded-full bg-wineRoyal border border-gold flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <span class="font-serif text-goldLight text-xl font-bold">P</span>
                     </div>
                     <div>
                         <div class="flex items-baseline gap-2">
-                            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-emeraldRoyal">Pehnao</span>
-                            <span class="font-urdu text-gold text-base sm:text-lg leading-none -mt-1">پہناؤ</span>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-wineRoyal">Pehnao</span>
+                            <span class="font-urdu text-roseGold text-base sm:text-lg leading-none -mt-1">پہناؤ</span>
                         </div>
-                        <p class="text-[10px] uppercase tracking-[0.2em] text-emeraldRoyal/70 font-medium hidden sm:block">Rent Couture. Wear Royalty.</p>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-wineRoyal/70 font-medium hidden sm:block">Rent Couture. Wear Royalty.</p>
                     </div>
                 </button>
 
                 <!-- Desktop Navigation Tabs -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-emeraldRoyal/80">
-                    <button onclick="switchSection('explore')" data-nav="explore" class="nav-btn tab-active py-2 transition hover:text-emeraldRoyal">Explore Collection</button>
-                    <button onclick="switchSection('tryon')" data-nav="tryon" class="nav-btn py-2 transition hover:text-emeraldRoyal flex items-center gap-1.5">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-wineRoyal/80">
+                    <button onclick="switchSection('explore')" data-nav="explore" class="nav-btn tab-active py-2 transition hover:text-wineRoyal">Explore Collection</button>
+                    <button onclick="switchSection('tryon')" data-nav="tryon" class="nav-btn py-2 transition hover:text-wineRoyal flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-roseGold"></i>
                         AI Virtual Try-On
                     </button>
-                    <button onclick="switchSection('policies')" data-nav="policies" class="nav-btn py-2 transition hover:text-emeraldRoyal">Policies & Protection</button>
-                    <button onclick="openListDressModal()" class="py-2 transition hover:text-emeraldRoyal flex items-center gap-1.5 text-emeraldRoyal font-semibold">
-                        <i data-lucide="plus-circle" class="w-4 h-4 text-gold"></i>
-                        List Your Dress
+                    <button onclick="switchSection('policies')" data-nav="policies" class="nav-btn py-2 transition hover:text-wineRoyal">Policies & Protection</button>
+                    <button onclick="openUploadHub('seller')" class="py-2 px-3.5 rounded-full bg-goldPale border border-roseGold/40 transition hover:bg-roseGold/15 flex items-center gap-1.5 text-wineRoyal font-semibold">
+                        <i data-lucide="plus-circle" class="w-4 h-4 text-roseGold"></i>
+                        List / Request
                     </button>
                 </nav>
 
                 <!-- Search & Bag Actions -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <div class="relative hidden md:block">
-                        <i data-lucide="search" class="w-4 h-4 text-emeraldRoyal/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <i data-lucide="search" class="w-4 h-4 text-wineRoyal/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
                         <input id="searchInput" type="text" placeholder="Search brand, bridal, lehenga..." oninput="handleSearch(this.value)"
-                            class="pl-9 pr-4 py-2 w-48 xl:w-64 rounded-full bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 transition">
+                            class="pl-9 pr-4 py-2 w-44 xl:w-60 rounded-full bg-white border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/50 transition">
                     </div>
 
-                    <button onclick="openListDressModal()" class="lg:hidden p-2.5 rounded-full bg-goldPale text-emeraldRoyal border border-gold/30 hover:bg-gold/20 transition" title="List Your Dress">
+                    <button onclick="openUploadHub('seller')" class="lg:hidden p-2.5 rounded-full bg-goldPale text-wineRoyal border border-roseGold/35 hover:bg-roseGold/20 transition" title="Upload / Post">
                         <i data-lucide="plus" class="w-5 h-5"></i>
                     </button>
 
-                    <button onclick="toggleBagDrawer(true)" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-emeraldRoyal text-ivory hover:bg-emeraldSoft transition shadow-md border border-gold/40">
+                    <button onclick="toggleBagDrawer(true)" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-wineRoyal text-ivory hover:bg-wineSoft transition shadow-md border border-gold/40">
                         <i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i>
                         <span class="hidden sm:inline text-sm font-medium">Bag</span>
-                        <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-gold text-emeraldDeep text-xs font-bold">0</span>
+                        <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-gold text-wineDeep text-xs font-bold">0</span>
                     </button>
                 </div>
             </div>
@@ -144,9 +147,9 @@
             <!-- Mobile Navigation Row -->
             <div class="flex lg:hidden items-center justify-between gap-2 pb-3 overflow-x-auto no-scrollbar text-xs font-medium">
                 <button onclick="switchSection('explore')" data-nav="explore" class="nav-btn tab-active px-3 py-1.5 whitespace-nowrap">Collection</button>
-                <button onclick="switchSection('tryon')" data-nav="tryon" class="nav-btn px-3 py-1.5 whitespace-nowrap flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i> Try-On AI</button>
+                <button onclick="switchSection('tryon')" data-nav="tryon" class="nav-btn px-3 py-1.5 whitespace-nowrap flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-roseGold"></i> Try-On AI</button>
                 <button onclick="switchSection('policies')" data-nav="policies" class="nav-btn px-3 py-1.5 whitespace-nowrap">Policies</button>
-                <button onclick="openListDressModal()" class="px-3 py-1.5 whitespace-nowrap text-emeraldRoyal font-semibold flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5 text-gold"></i> List Dress</button>
+                <button onclick="openUploadHub('seller')" class="px-3 py-1.5 whitespace-nowrap text-wineRoyal font-semibold flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5 text-roseGold"></i> List / Request</button>
             </div>
         </div>
     </header>
@@ -157,59 +160,76 @@
         <!-- SECTION 1: EXPLORE COLLECTION & HERO -->
         <section id="section-explore">
             <!-- Hero Editorial Banner -->
-            <div class="relative bg-emeraldRoyal text-ivory overflow-hidden bg-jaali">
-                <div class="absolute inset-0 bg-gradient-to-r from-emeraldDeep via-emeraldRoyal/95 to-emeraldRoyal/75"></div>
+            <div class="relative bg-wineRoyal text-ivory overflow-hidden bg-jaali">
+                <div class="absolute inset-0 bg-gradient-to-r from-wineDeep via-wineRoyal/95 to-wineSoft/80"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
                     <div class="grid lg:grid-cols-12 gap-10 items-center">
                         <div class="lg:col-span-7 space-y-6">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-xs uppercase tracking-widest font-semibold">
+                            <!-- Two-Sided Mode Switcher ("I Want To...") -->
+                            <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-wineDeep/90 border border-roseGold/45 shadow-lg">
+                                <span class="text-[11px] uppercase tracking-widest text-goldLight/85 font-bold pl-3 pr-1 hidden sm:inline">I Want To:</span>
+                                <button id="modeRenterBtn" onclick="setAppMode('renter')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gold text-wineDeep transition shadow flex items-center gap-1.5">
+                                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                                    Rent / Buy a Dress
+                                </button>
+                                <button id="modeSellerBtn" onclick="setAppMode('seller')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-1.5">
+                                    <i data-lucide="badge-dollar-sign" class="w-3.5 h-3.5"></i>
+                                    List My Dress (Seller)
+                                </button>
+                            </div>
+
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-roseGold/20 border border-goldLight/40 text-goldLight text-xs uppercase tracking-widest font-semibold">
                                 <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-                                Pakistan's Premier Couture Rental Vault
+                                Pakistan's Affordable Couture Rental Vault
                             </div>
                             <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
                                 Worn Once for Lacs.<br>
                                 <span class="italic text-goldLight font-medium">Yours for a Fraction.</span>
                             </h1>
-                            <p class="text-ivory/80 text-base sm:text-lg max-w-2xl leading-relaxed">
-                                Rent 100% authentic bridal lehengas, mehndi ghararas, festive formals, and designer sherwanis from Pakistan's most coveted couture houses — sanitized, steam-pressed, and delivered to your doorstep.
+                            <p class="text-ivory/85 text-base sm:text-lg max-w-2xl leading-relaxed">
+                                Rent authentic bridal lehengas, mehndi ghararas, festive formals, and western gowns at genuinely reasonable prices — starting from <strong class="text-goldLight">Rs. 2,000</strong> for 3 days.
                             </p>
 
                             <!-- Price Highlight Pill -->
-                            <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-emeraldDeep/80 border border-gold/30 text-sm">
-                                <span class="text-ivory/70">Example:</span>
-                                <span class="line-through text-rose-300/90 font-medium">Rs. 4,50,000 Retail</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 text-gold"></i>
-                                <span class="text-goldLight font-bold text-base">Rent for Rs. 28,000</span>
+                            <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-wineDeep/85 border border-roseGold/40 text-sm">
+                                <span class="text-ivory/75">Save up to 90%:</span>
+                                <span class="line-through text-rose-200/90 font-medium">Rs. 1,80,000 Retail</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-goldLight"></i>
+                                <span class="text-goldLight font-bold text-base">Rent for Rs. 11,500</span>
                             </div>
 
-                            <div class="flex flex-wrap gap-3.5 pt-2">
-                                <a href="#catalog-grid-anchor" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-emeraldDeep font-semibold text-sm hover:bg-goldLight transition shadow-lg">
+                            <div id="heroActionRow" class="flex flex-wrap gap-3.5 pt-2">
+                                <a href="#catalog-grid-anchor" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition shadow-lg">
                                     <i data-lucide="gem" class="w-4 h-4"></i>
                                     Browse Couture
                                 </a>
-                                <button onclick="switchSection('tryon')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-ivory border border-gold/40 font-semibold text-sm transition backdrop-blur-sm">
+                                <button onclick="switchSection('tryon')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-ivory border border-goldLight/40 font-semibold text-sm transition backdrop-blur-sm">
                                     <i data-lucide="sparkles" class="w-4 h-4 text-goldLight"></i>
                                     Try On With AI
+                                </button>
+                                <button onclick="openUploadHub('request')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-wineDeep/85 hover:bg-wineDeep text-goldLight border border-roseGold/45 font-semibold text-sm transition">
+                                    <i data-lucide="search-check" class="w-4 h-4"></i>
+                                    Request a Dress
                                 </button>
                             </div>
                         </div>
 
                         <!-- Editorial Showcase Card -->
                         <div class="lg:col-span-5 relative hidden sm:block">
-                            <div class="relative rounded-3xl overflow-hidden border-2 border-gold/40 shadow-2xl bg-emeraldDeep">
+                            <div class="relative rounded-3xl overflow-hidden border-2 border-goldLight/40 shadow-2xl bg-wineDeep">
                                 <div class="aspect-[4/5] relative overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80"
                                          alt="Luxury Pakistani Bridal Couture"
                                          class="w-full h-full object-cover object-top hover:scale-105 transition duration-700"
-                                         onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-emeraldSoft','via-emeraldRoyal','to-amber-900');">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-transparent to-transparent"></div>
-                                    <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-emeraldDeep/85 backdrop-blur-md border border-gold/30 flex items-center justify-between gap-4">
+                                         onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-wineSoft','via-wineRoyal','to-roseGold');">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-wineDeep via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-wineDeep/90 backdrop-blur-md border border-roseGold/35 flex items-center justify-between gap-4">
                                         <div>
-                                            <p class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Featured Bridal</p>
+                                            <p class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Featured Bridal • ★ 4.9</p>
                                             <p class="font-serif text-lg text-ivory font-semibold">Faraz Manan — Noor Mahal</p>
-                                            <p class="text-xs text-ivory/75">Retail Rs. 6,50,000 • <span class="text-goldLight font-semibold">Rent Rs. 38,000</span></p>
+                                            <p class="text-xs text-ivory/75">Retail Rs. 2,20,000 • <span class="text-goldLight font-semibold">Rent Rs. 14,500</span></p>
                                         </div>
-                                        <button onclick="openTryOnWithDress(1)" class="px-3.5 py-2 rounded-xl bg-gold text-emeraldDeep text-xs font-bold hover:bg-goldLight transition shrink-0">
+                                        <button onclick="openTryOnWithDress(1)" class="px-3.5 py-2 rounded-xl bg-gold text-wineDeep text-xs font-bold hover:bg-goldLight transition shrink-0">
                                             Try AI
                                         </button>
                                     </div>
@@ -223,24 +243,33 @@
             <!-- Mobile Search -->
             <div class="md:hidden px-4 pt-5">
                 <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-emeraldRoyal/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-wineRoyal/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" placeholder="Search designer, bridal, mehndi, gown..." oninput="handleSearch(this.value)"
-                        class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60">
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/50">
                 </div>
             </div>
 
             <!-- Filter Bar & Catalog -->
             <div id="catalog-grid-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                     <div>
-                        <p class="text-xs uppercase tracking-[0.22em] text-gold font-bold mb-1">Curated Designer Wardrobe</p>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldRoyal">Explore Couture Collection</h2>
+                        <p class="text-xs uppercase tracking-[0.22em] text-roseGold font-bold mb-1">Curated & Community Wardrobe</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wineRoyal">Explore Couture Collection</h2>
                     </div>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <div class="flex items-center gap-2 bg-white border border-gold/30 rounded-full px-4 py-2 shadow-sm">
-                            <i data-lucide="tag" class="w-4 h-4 text-gold"></i>
-                            <label for="brandFilter" class="text-xs font-semibold text-emeraldRoyal/70">Brand:</label>
-                            <select id="brandFilter" onchange="renderCatalog()" class="bg-transparent text-sm font-semibold text-emeraldRoyal focus:outline-none cursor-pointer">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Listing Type Filter -->
+                        <div class="flex items-center gap-1.5 bg-white border border-roseGold/30 rounded-full px-3.5 py-2 shadow-sm">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-roseGold"></i>
+                            <select id="typeFilter" onchange="renderCatalog()" class="bg-transparent text-xs font-semibold text-wineRoyal focus:outline-none cursor-pointer">
+                                <option value="All">All Listings</option>
+                                <option value="rent">For Rent</option>
+                                <option value="sale">For Sale</option>
+                            </select>
+                        </div>
+                        <!-- Brand Filter -->
+                        <div class="flex items-center gap-1.5 bg-white border border-roseGold/30 rounded-full px-3.5 py-2 shadow-sm">
+                            <i data-lucide="tag" class="w-3.5 h-3.5 text-roseGold"></i>
+                            <select id="brandFilter" onchange="renderCatalog()" class="bg-transparent text-xs font-semibold text-wineRoyal focus:outline-none cursor-pointer">
                                 <option value="All">All Designers</option>
                                 <option value="Sana Safinaz">Sana Safinaz</option>
                                 <option value="Maria.B">Maria.B</option>
@@ -254,7 +283,16 @@
                                 <option value="Sapphire">Sapphire</option>
                             </select>
                         </div>
-                        <span id="catalogCount" class="text-xs font-medium text-emeraldRoyal/70 bg-goldPale px-3 py-2 rounded-full border border-gold/25"></span>
+                        <!-- Sort Filter -->
+                        <div class="flex items-center gap-1.5 bg-white border border-roseGold/30 rounded-full px-3.5 py-2 shadow-sm">
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-roseGold"></i>
+                            <select id="sortFilter" onchange="renderCatalog()" class="bg-transparent text-xs font-semibold text-wineRoyal focus:outline-none cursor-pointer">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="price_asc">Price: Low to High</option>
+                                <option value="rating_desc">Highest Rated</option>
+                            </select>
+                        </div>
+                        <span id="catalogCount" class="text-xs font-semibold text-wineRoyal/80 bg-goldPale px-3 py-2 rounded-full border border-roseGold/30"></span>
                     </div>
                 </div>
 
@@ -269,11 +307,277 @@
                 </div>
 
                 <!-- Empty State -->
-                <div id="emptyCatalog" class="hidden text-center py-16 bg-white rounded-3xl border border-gold/20">
-                    <i data-lucide="search-x" class="w-10 h-10 text-gold mx-auto mb-3"></i>
-                    <h3 class="font-serif text-xl font-semibold text-emeraldRoyal">No dresses match your filters</h3>
-                    <p class="text-sm text-slate-600 mt-1 mb-4">Try clearing your search or selecting a different designer.</p>
-                    <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-emeraldRoyal text-ivory text-sm font-medium hover:bg-emeraldSoft transition">Reset Filters</button>
+                <div id="emptyCatalog" class="hidden text-center py-16 bg-white rounded-3xl border border-roseGold/25">
+                    <i data-lucide="search-x" class="w-10 h-10 text-roseGold mx-auto mb-3"></i>
+                    <h3 class="font-serif text-xl font-semibold text-wineRoyal">No dresses match your filters</h3>
+                    <p class="text-sm text-charcoal/70 mt-1 mb-4">Try clearing your search or post a Wanted Request for sellers.</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-wineRoyal text-ivory text-sm font-medium hover:bg-wineSoft transition">Reset Filters</button>
+                        <button onclick="openUploadHub('request')" class="px-5 py-2 rounded-full bg-goldPale text-wineRoyal border border-roseGold/40 text-sm font-semibold hover:bg-roseGold/20 transition">Request This Dress</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TWO-SIDED UPLOAD / POST HUB (Sellers & Renters) -->
+            <div id="upload-hub-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white rounded-3xl border border-roseGold/30 shadow-xl overflow-hidden">
+                    <div class="bg-wineRoyal text-ivory px-6 sm:px-10 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.22em] text-goldLight font-bold mb-1">Two-Sided Marketplace Hub</p>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Upload a Dress or Post a Request</h2>
+                            <p class="text-sm text-ivory/80 mt-1">Rent out your outfit, sell it directly, or post what you're looking for (ISO).</p>
+                        </div>
+                        <div class="inline-flex p-1.5 rounded-2xl bg-wineDeep border border-roseGold/40 gap-1.5 self-start lg:self-auto">
+                            <button id="hubTabSeller" onclick="switchUploadTab('seller')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-wineDeep transition flex items-center gap-2">
+                                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                                List Your Dress (Seller)
+                            </button>
+                            <button id="hubTabRequest" onclick="switchUploadTab('request')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-2">
+                                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                Request a Dress (Renter)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: LIST YOUR DRESS (SELLER / RENT OUT) -->
+                    <form id="sellerHubForm" onsubmit="submitSellerListing(event)" class="p-6 sm:p-10 space-y-5">
+                        <!-- Listing Type Toggle -->
+                        <div>
+                            <label class="block text-xs font-bold text-wineRoyal mb-2 uppercase tracking-wider">Listing Type *</label>
+                            <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-ivory border border-roseGold/30">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sListingType" value="rent" checked onchange="toggleSellPriceField(this.value)" class="peer sr-only">
+                                    <span class="px-4 py-2 rounded-xl text-xs font-bold block transition peer-checked:bg-wineRoyal peer-checked:text-ivory text-wineRoyal">For Rent Only</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sListingType" value="sale" onchange="toggleSellPriceField(this.value)" class="peer sr-only">
+                                    <span class="px-4 py-2 rounded-xl text-xs font-bold block transition peer-checked:bg-wineRoyal peer-checked:text-ivory text-wineRoyal">For Sale Only</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sListingType" value="both" onchange="toggleSellPriceField(this.value)" class="peer sr-only">
+                                    <span class="px-4 py-2 rounded-xl text-xs font-bold block transition peer-checked:bg-wineRoyal peer-checked:text-ivory text-wineRoyal">Rent or Buy</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Owner Name *</label>
+                                <input id="sName" type="text" required placeholder="e.g., Ayesha Khan" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Phone / WhatsApp *</label>
+                                <input id="sContact" type="text" required placeholder="e.g., 0300-1234567" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">City *</label>
+                                <select id="sCity" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="Karachi">Karachi</option>
+                                    <option value="Lahore">Lahore</option>
+                                    <option value="Islamabad">Islamabad</option>
+                                    <option value="Khairpur">Khairpur</option>
+                                    <option value="Sukkur">Sukkur</option>
+                                    <option value="Multan">Multan</option>
+                                    <option value="Faisalabad">Faisalabad</option>
+                                    <option value="Peshawar">Peshawar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="lg:col-span-2">
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Dress Title *</label>
+                                <input id="sTitle" type="text" required placeholder="e.g., Zari Velvet Barat Lehenga" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Brand / Designer *</label>
+                                <select id="sBrand" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="Faraz Manan">Faraz Manan</option>
+                                    <option value="Elan">Elan</option>
+                                    <option value="Nomi Ansari">Nomi Ansari</option>
+                                    <option value="Sana Safinaz">Sana Safinaz</option>
+                                    <option value="Maria.B">Maria.B</option>
+                                    <option value="HSY">HSY</option>
+                                    <option value="Hussain Rehar">Hussain Rehar</option>
+                                    <option value="Suffuse">Suffuse</option>
+                                    <option value="Asim Jofa">Asim Jofa</option>
+                                    <option value="Sapphire">Sapphire</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Category *</label>
+                                <select id="sCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="Bridal (Barat/Walima)">Bridal (Barat/Walima)</option>
+                                    <option value="Mehndi & Mayoun">Mehndi & Mayoun</option>
+                                    <option value="Party & Festive">Party & Festive</option>
+                                    <option value="Western / Gowns">Western / Gowns</option>
+                                    <option value="Menswear (Sherwani/Prince Coat)">Menswear (Sherwani/Prince Coat)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Original Retail (PKR) *</label>
+                                <input id="sRetail" type="number" min="5000" required placeholder="e.g., 120000" oninput="autoCalcSellerPricing(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div id="sRentWrap">
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">3-Day Rent (PKR) *</label>
+                                <input id="sRent" type="number" min="1000" placeholder="Auto ~7% of retail" oninput="updateSellerPayoutPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                <p id="sPayoutHint" class="text-[11px] text-wineSoft font-semibold mt-1">Seller Payout (85%): Rs. 0</p>
+                            </div>
+                            <div id="sDepositWrap">
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Security Deposit (PKR)</label>
+                                <input id="sDeposit" type="number" min="1000" placeholder="Auto-suggested" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div id="sSellWrap" class="hidden">
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Selling Price (PKR)</label>
+                                <input id="sSellPrice" type="number" min="2000" placeholder="e.g., 65000" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Size(s) *</label>
+                                <input id="sSizes" type="text" required value="S, M" placeholder="XS, S, M, L, Custom" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 items-start">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Description & Care Notes</label>
+                                <textarea id="sCareNotes" rows="3" placeholder="e.g., Pure raw silk with zardozi work. Worn once, dry clean only." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Upload Dress Photo (Instant Catalog Preview)</label>
+                                <label class="flex flex-col items-center justify-center w-full h-24 rounded-2xl border-2 border-dashed border-roseGold/50 bg-ivory hover:bg-goldPale cursor-pointer transition px-4 text-center">
+                                    <i data-lucide="image-plus" class="w-5 h-5 text-roseGold mb-1"></i>
+                                    <span class="text-xs font-semibold text-wineRoyal">Choose photo (JPG / PNG)</span>
+                                    <input id="sPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewHubPhoto(event, 'seller')">
+                                </label>
+                                <div id="sPhotoPreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                                    <img id="sPhotoPreview" class="h-16 w-14 object-cover rounded-lg border border-roseGold/40" alt="Seller Preview">
+                                    <span class="text-xs text-wineRoyal font-semibold">Photo ready to publish</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-roseGold/15">
+                            <p class="text-xs text-charcoal/65">Auto-suggested reasonable rent (~6%–8% of retail) helps your dress get booked faster.</p>
+                            <button type="submit" class="px-8 py-3.5 rounded-xl bg-wineRoyal text-ivory font-bold text-sm hover:bg-wineSoft transition shadow-lg flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-goldLight"></i>
+                                Publish Dress to Catalog
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- TAB 2: REQUEST A DRESS (RENTER / LOOKING FOR - ISO) -->
+                    <form id="renterRequestForm" onsubmit="submitRenterRequest(event)" class="hidden p-6 sm:p-10 space-y-5">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Your Name *</label>
+                                <input id="rName" type="text" required placeholder="e.g., Hira Fatima" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Contact / WhatsApp *</label>
+                                <input id="rContact" type="text" required placeholder="e.g., 0312-9876543" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">City *</label>
+                                <select id="rCity" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="Karachi">Karachi</option>
+                                    <option value="Lahore">Lahore</option>
+                                    <option value="Islamabad">Islamabad</option>
+                                    <option value="Khairpur">Khairpur</option>
+                                    <option value="Sukkur">Sukkur</option>
+                                    <option value="Multan">Multan</option>
+                                    <option value="Faisalabad">Faisalabad</option>
+                                    <option value="Peshawar">Peshawar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="lg:col-span-2">
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Preferred Designer / Style *</label>
+                                <input id="rBrandStyle" type="text" required placeholder="e.g., Elan Silver Walima Maxi" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Event Type *</label>
+                                <select id="rOccasion" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="Bridal (Barat/Walima)">Bridal (Barat/Walima)</option>
+                                    <option value="Mehndi & Mayoun">Mehndi & Mayoun</option>
+                                    <option value="Party & Festive">Party & Festive</option>
+                                    <option value="Western / Gowns">Western / Gowns</option>
+                                    <option value="Menswear (Sherwani/Prince Coat)">Menswear (Sherwani/Prince Coat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Event Date *</label>
+                                <input id="rEventDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Size Needed *</label>
+                                <select id="rSize" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M" selected>M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="Custom">Custom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Max Budget (PKR / 3 Days) *</label>
+                                <input id="rBudget" type="number" min="1500" required placeholder="e.g., 8500" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 items-start">
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Notes / Color Preference</label>
+                                <textarea id="rNotes" rows="3" placeholder="Share preferred colors, sleeve style, or dupatta details..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-wineRoyal mb-1">Optional Reference Photo (Screenshot / Dream Dress)</label>
+                                <label class="flex flex-col items-center justify-center w-full h-24 rounded-2xl border-2 border-dashed border-roseGold/50 bg-ivory hover:bg-goldPale cursor-pointer transition px-4 text-center">
+                                    <i data-lucide="camera" class="w-5 h-5 text-roseGold mb-1"></i>
+                                    <span class="text-xs font-semibold text-wineRoyal">Upload inspiration screenshot</span>
+                                    <input id="rPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewHubPhoto(event, 'request')">
+                                </label>
+                                <div id="rPhotoPreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                                    <img id="rPhotoPreview" class="h-16 w-14 object-cover rounded-lg border border-roseGold/40" alt="Ref Preview">
+                                    <span class="text-xs text-wineRoyal font-semibold">Reference image attached</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-roseGold/15">
+                            <p class="text-xs text-charcoal/65">Sellers with this outfit can immediately click <strong>Offer My Dress</strong> below.</p>
+                            <button type="submit" class="px-8 py-3.5 rounded-xl bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition shadow-lg flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Post ISO Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RENTER REQUESTS BOARD (ISO — IN SEARCH OF) -->
+            <div id="requests-board-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.22em] text-roseGold font-bold mb-1">Active Buyer Demand</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wineRoyal">Renter Requests Board (ISO — In Search Of)</h2>
+                        <p class="text-sm text-charcoal/70 mt-1">Own one of these outfits? Click <strong>"Offer My Dress"</strong> to respond right away.</p>
+                    </div>
+                    <button onclick="openUploadHub('request')" class="px-5 py-2.5 rounded-full bg-goldPale text-wineRoyal border border-roseGold/40 text-xs font-bold hover:bg-roseGold/20 transition shrink-0">
+                        + Post an ISO Request
+                    </button>
+                </div>
+                <div id="requestsBoardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
                 </div>
             </div>
         </section>
@@ -281,32 +585,32 @@
         <!-- SECTION 2: AI VIRTUAL TRY-ON STUDIO -->
         <section id="section-tryon" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldPale border border-gold/40 text-emeraldRoyal text-xs uppercase tracking-widest font-bold mb-3">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldPale border border-roseGold/40 text-wineRoyal text-xs uppercase tracking-widest font-bold mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-roseGold"></i>
                     Interactive Fitting Room
                 </div>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldRoyal">AI Virtual Try-On Studio</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-wineRoyal">AI Virtual Try-On Studio</h2>
+                <p class="text-charcoal/75 mt-3 text-sm sm:text-base">
                     Upload your photo, drape any Pehnao designer piece over your silhouette, adjust scale & blend, and run our simulated AI Fit & Drape check before booking.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
                 <!-- Left: Canvas Stage -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-gold/30 shadow-xl">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/30 shadow-xl">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-emeraldRoyal">Live Preview Canvas</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-roseGold animate-pulse"></span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-wineRoyal">Live Preview Canvas</span>
                         </div>
-                        <span class="text-[11px] text-slate-500">Drag the dress on the photo to reposition</span>
+                        <span class="text-[11px] text-charcoal/60">Drag the dress on the photo to reposition</span>
                     </div>
 
-                    <div id="canvasWrapper" class="relative w-full aspect-[4/5] sm:aspect-[4/4.6] rounded-2xl overflow-hidden bg-gradient-to-br from-ivoryWarm to-goldPale/60 border border-gold/25 select-none">
+                    <div id="canvasWrapper" class="relative w-full aspect-[4/5] sm:aspect-[4/4.6] rounded-2xl overflow-hidden bg-gradient-to-br from-ivoryWarm to-goldPale border border-roseGold/25 select-none">
                         <canvas id="tryOnCanvas" width="720" height="860" class="w-full h-full cursor-move block"></canvas>
-                        <div id="aiScanOverlay" class="hidden absolute inset-0 bg-emeraldDeep/20 backdrop-blur-[1px] pointer-events-none">
+                        <div id="aiScanOverlay" class="hidden absolute inset-0 bg-wineDeep/25 backdrop-blur-[1px] pointer-events-none">
                             <div class="ai-scan-bar"></div>
-                            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-emeraldDeep/90 text-goldLight text-xs font-semibold border border-gold/50 flex items-center gap-2">
+                            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-wineDeep/90 text-goldLight text-xs font-semibold border border-gold/50 flex items-center gap-2">
                                 <i data-lucide="scan-line" class="w-4 h-4 animate-pulse"></i>
                                 Analyzing shoulder drape & silhouette fit...
                             </div>
@@ -316,17 +620,17 @@
                     <!-- Action Row under Canvas -->
                     <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap gap-2">
-                            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldRoyal text-ivory text-xs sm:text-sm font-semibold hover:bg-emeraldSoft transition">
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-wineRoyal text-ivory text-xs sm:text-sm font-semibold hover:bg-wineSoft transition">
                                 <i data-lucide="upload" class="w-4 h-4 text-goldLight"></i>
                                 Upload My Photo
                                 <input id="photoUploadInput" type="file" accept="image/*" class="hidden" onchange="handleUserPhotoUpload(event)">
                             </label>
-                            <button onclick="useDemoSilhouette()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-goldPale text-emeraldRoyal border border-gold/35 text-xs sm:text-sm font-semibold hover:bg-gold/20 transition">
+                            <button onclick="useDemoSilhouette()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-goldPale text-wineRoyal border border-roseGold/35 text-xs sm:text-sm font-semibold hover:bg-roseGold/20 transition">
                                 <i data-lucide="user" class="w-4 h-4"></i>
                                 Demo Model
                             </button>
                         </div>
-                        <button onclick="downloadTryOnSnapshot()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-emeraldRoyal/30 text-emeraldRoyal text-xs sm:text-sm font-semibold hover:bg-ivoryWarm transition">
+                        <button onclick="downloadTryOnSnapshot()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-wineRoyal/30 text-wineRoyal text-xs sm:text-sm font-semibold hover:bg-ivoryWarm transition">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             Save Snapshot
                         </button>
@@ -335,70 +639,65 @@
 
                 <!-- Right: Controls Panel -->
                 <div class="lg:col-span-5 space-y-5">
-                    <!-- Selected Dress Picker -->
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gold/30 shadow-lg space-y-4">
-                        <h3 class="font-serif text-xl font-bold text-emeraldRoyal flex items-center gap-2">
-                            <i data-lucide="shirt" class="w-5 h-5 text-gold"></i>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-roseGold/30 shadow-lg space-y-4">
+                        <h3 class="font-serif text-xl font-bold text-wineRoyal flex items-center gap-2">
+                            <i data-lucide="shirt" class="w-5 h-5 text-roseGold"></i>
                             1. Choose Designer Dress
                         </h3>
-                        <select id="tryOnDressSelect" onchange="selectTryOnDress(this.value)" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 text-sm font-semibold text-emeraldRoyal focus:outline-none focus:ring-2 focus:ring-gold">
-                            <!-- Populated via JS -->
+                        <select id="tryOnDressSelect" onchange="selectTryOnDress(this.value)" class="w-full px-4 py-3 rounded-xl bg-ivory border border-roseGold/35 text-sm font-semibold text-wineRoyal focus:outline-none focus:ring-2 focus:ring-roseGold">
                         </select>
-                        <div id="tryOnSelectedMeta" class="flex items-center justify-between p-3 rounded-xl bg-goldPale/60 border border-gold/20 text-xs">
-                            <!-- Populated via JS -->
+                        <div id="tryOnSelectedMeta" class="flex items-center justify-between p-3 rounded-xl bg-goldPale/80 border border-roseGold/20 text-xs">
                         </div>
                     </div>
 
-                    <!-- Adjustment Sliders -->
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gold/30 shadow-lg space-y-4">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-roseGold/30 shadow-lg space-y-4">
                         <div class="flex items-center justify-between">
-                            <h3 class="font-serif text-xl font-bold text-emeraldRoyal flex items-center gap-2">
-                                <i data-lucide="sliders" class="w-5 h-5 text-gold"></i>
+                            <h3 class="font-serif text-xl font-bold text-wineRoyal flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-5 h-5 text-roseGold"></i>
                                 2. Fine-Tune Fit & Blend
                             </h3>
-                            <button onclick="resetTryOnControls()" class="text-xs font-semibold text-emeraldRoyal/70 hover:text-emeraldRoyal underline">Reset</button>
+                            <button onclick="resetTryOnControls()" class="text-xs font-semibold text-wineRoyal/70 hover:text-wineRoyal underline">Reset</button>
                         </div>
 
                         <div>
                             <div class="flex justify-between text-xs font-medium mb-1">
                                 <span>Dress Scale</span>
-                                <span id="scaleValLabel" class="text-emeraldRoyal font-bold">100%</span>
+                                <span id="scaleValLabel" class="text-wineRoyal font-bold">95%</span>
                             </div>
-                            <input id="scaleSlider" type="range" min="0.4" max="1.6" step="0.02" value="0.95" oninput="updateTryOnControl('scale', this.value)" class="w-full accent-emeraldRoyal">
+                            <input id="scaleSlider" type="range" min="0.4" max="1.6" step="0.02" value="0.95" oninput="updateTryOnControl('scale', this.value)" class="w-full accent-[#4A192C]">
                         </div>
 
                         <div>
                             <div class="flex justify-between text-xs font-medium mb-1">
                                 <span>Opacity / Blend</span>
-                                <span id="opacityValLabel" class="text-emeraldRoyal font-bold">88%</span>
+                                <span id="opacityValLabel" class="text-wineRoyal font-bold">88%</span>
                             </div>
-                            <input id="opacitySlider" type="range" min="0.25" max="1" step="0.02" value="0.88" oninput="updateTryOnControl('opacity', this.value)" class="w-full accent-emeraldRoyal">
+                            <input id="opacitySlider" type="range" min="0.25" max="1" step="0.02" value="0.88" oninput="updateTryOnControl('opacity', this.value)" class="w-full accent-[#4A192C]">
                         </div>
 
                         <div>
                             <div class="flex justify-between text-xs font-medium mb-1">
                                 <span>Lighting / Brightness</span>
-                                <span id="brightnessValLabel" class="text-emeraldRoyal font-bold">100%</span>
+                                <span id="brightnessValLabel" class="text-wineRoyal font-bold">100%</span>
                             </div>
-                            <input id="brightnessSlider" type="range" min="0.6" max="1.4" step="0.02" value="1" oninput="updateTryOnControl('brightness', this.value)" class="w-full accent-emeraldRoyal">
+                            <input id="brightnessSlider" type="range" min="0.6" max="1.4" step="0.02" value="1" oninput="updateTryOnControl('brightness', this.value)" class="w-full accent-[#4A192C]">
                         </div>
                     </div>
 
-                    <!-- AI Fit Button & Result Card -->
-                    <div class="bg-emeraldRoyal text-ivory rounded-3xl p-5 sm:p-6 border border-gold/40 shadow-xl space-y-4">
-                        <button onclick="runAiFitPreview()" class="w-full py-3.5 rounded-xl bg-gold text-emeraldDeep font-bold text-sm hover:bg-goldLight transition flex items-center justify-center gap-2 shadow-md">
+                    <div class="bg-wineRoyal text-ivory rounded-3xl p-5 sm:p-6 border border-gold/40 shadow-xl space-y-4">
+                        <button onclick="runAiFitPreview()" class="w-full py-3.5 rounded-xl bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition flex items-center justify-center gap-2 shadow-md">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
                             Run AI Fit & Drape Preview
                         </button>
 
-                        <div id="aiFitResult" class="hidden p-4 rounded-2xl bg-emeraldDeep/80 border border-gold/35 space-y-2">
+                        <div id="aiFitResult" class="hidden p-4 rounded-2xl bg-wineDeep/85 border border-roseGold/35 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs uppercase tracking-wider text-goldLight font-bold">Fit Confidence</span>
-                                <span id="aiMatchScore" class="text-sm font-bold text-emerald-300">96% Silhouette Match</span>
+                                <span id="aiMatchScore" class="text-sm font-bold text-goldLight">96% Silhouette Match</span>
                             </div>
                             <p id="aiFitNote" class="text-xs text-ivory/85 leading-relaxed"></p>
                             <div class="pt-2 flex gap-2">
-                                <button onclick="rentCurrentlyTriedDress()" class="flex-1 py-2.5 rounded-lg bg-goldPale text-emeraldDeep text-xs font-bold hover:bg-white transition">
+                                <button onclick="rentCurrentlyTriedDress()" class="flex-1 py-2.5 rounded-lg bg-goldPale text-wineDeep text-xs font-bold hover:bg-white transition">
                                     Proceed to Rent
                                 </button>
                             </div>
@@ -411,83 +710,83 @@
         <!-- SECTION 3: POLICIES & PROTECTION -->
         <section id="section-policies" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <p class="text-xs uppercase tracking-[0.22em] text-gold font-bold mb-2">Trust & Transparency</p>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldRoyal">Policies & Couture Protection</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
-                    Every dress on Pehnao is worth lacs. Our transparent policies protect both the renter and the dress owner with complete peace of mind.
+                <p class="text-xs uppercase tracking-[0.22em] text-roseGold font-bold mb-2">Trust & Transparency</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-wineRoyal">Policies & Couture Protection</h2>
+                <p class="text-charcoal/75 mt-3 text-sm sm:text-base">
+                    Our transparent policies protect both the renter and the dress owner with complete peace of mind.
                 </p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="shield-check" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Security Deposit Policy</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        A refundable security deposit is collected with every rental to safeguard the couture piece. It is <strong>100% refunded within 48 hours</strong> of return inspection via Bank Transfer, JazzCash, or EasyPaisa.
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Security Deposit Policy</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        A refundable security deposit is collected with every rental. It is <strong>100% refunded within 48 hours</strong> of return inspection via Bank Transfer, JazzCash, or EasyPaisa.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="scissors" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="scissors" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Minor Wear vs. Damage</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Normal wear such as loose threads, fallen beads, or light hemline dust is completely covered. Permanent stains (paan, henna, oil), burns, or tears are assessed fairly by our master karigar team.
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Minor Wear vs. Damage</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        Normal wear such as loose threads, fallen beads, or light hemline dust is covered. Permanent stains (paan, henna, oil), burns, or tears are assessed fairly by our karigar team.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="droplets" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="droplets" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Free Dry Cleaning</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Free Dry Cleaning</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
                         Please <strong>never wash, steam, or iron</strong> the outfit at home. Professional specialist dry cleaning for zardozi, gotta, and pure silk is already included in your rental price.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="clock" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="clock" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Late Return Fee</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Another bride or guest may have booked the same outfit right after you. Late returns incur a fee of <strong>Rs. 2,500 per day</strong>. Need extra days? Request an extension 24 hours before return.
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Late Return Fee</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        Late returns incur a reasonable fee of <strong>Rs. 1,000 per day</strong>. Need extra days? Request an extension 24 hours before return.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="badge-check" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="badge-check" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Authenticity & Hygiene</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Every piece is verified as a <strong>100% original designer outfit</strong>. Before dispatch, each garment undergoes medical-grade steam sanitization and is packed in a breathable garment bag.
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Authenticity & Hygiene</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        Every piece is verified as an <strong>authentic designer outfit</strong>. Before dispatch, each garment undergoes medical-grade steam sanitization.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition">
+                <div class="bg-white p-6 rounded-3xl border border-roseGold/25 shadow-sm hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-goldPale flex items-center justify-center mb-4">
-                        <i data-lucide="truck" class="w-6 h-6 text-emeraldRoyal"></i>
+                        <i data-lucide="truck" class="w-6 h-6 text-wineRoyal"></i>
                     </div>
-                    <h3 class="font-serif text-xl font-bold text-emeraldRoyal mb-2">Nationwide Delivery</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Insured door-to-door courier delivery across <strong>Karachi, Lahore, Islamabad, Rawalpindi, Hyderabad, Multan, Faisalabad</strong>, and nationwide with scheduled return pickup.
+                    <h3 class="font-serif text-xl font-bold text-wineRoyal mb-2">Nationwide Delivery</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        Insured door-to-door courier delivery across <strong>Karachi, Lahore, Islamabad, Rawalpindi, Sukkur, Khairpur, Multan, Faisalabad</strong>, and nationwide.
                     </p>
                 </div>
             </div>
 
             <!-- Owner Earn Banner -->
-            <div class="mt-12 rounded-3xl bg-emeraldRoyal text-ivory p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-gold/35">
+            <div class="mt-12 rounded-3xl bg-wineRoyal text-ivory p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-gold/35">
                 <div>
                     <p class="text-xs uppercase tracking-widest text-goldLight font-bold mb-1">Monetize Your Wardrobe</p>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">Bought a designer jora for lacs and wore it once?</h3>
-                    <p class="text-sm text-ivory/80 mt-1">List it on Pehnao and earn up to Rs. 30,000+ per rental with full damage protection.</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">Bought a designer jora and wore it once?</h3>
+                    <p class="text-sm text-ivory/85 mt-1">List it on Pehnao for rent or sale with full damage protection.</p>
                 </div>
-                <button onclick="openListDressModal()" class="px-7 py-3.5 rounded-full bg-gold text-emeraldDeep font-bold text-sm hover:bg-goldLight transition shrink-0">
+                <button onclick="openUploadHub('seller')" class="px-7 py-3.5 rounded-full bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition shrink-0">
                     List Your Dress Now
                 </button>
             </div>
@@ -496,14 +795,14 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-emeraldDeep text-ivory/80 mt-16 border-t border-gold/25">
+    <footer class="bg-wineDeep text-ivory/80 mt-16 border-t border-roseGold/25">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
             <div>
                 <div class="flex items-baseline gap-2 mb-2">
                     <span class="font-serif text-2xl font-bold text-ivory">Pehnao</span>
                     <span class="font-urdu text-goldLight text-base">پہناؤ</span>
                 </div>
-                <p class="text-ivory/65 text-xs leading-relaxed">Rent Couture. Wear Royalty. Pakistan's trusted peer-to-peer luxury bridal & designer dress rental marketplace.</p>
+                <p class="text-ivory/70 text-xs leading-relaxed">Rent Couture. Wear Royalty. Pakistan's trusted peer-to-peer bridal, formal & western dress rental marketplace.</p>
             </div>
             <div>
                 <h4 class="font-semibold text-goldLight mb-3 text-xs uppercase tracking-wider">Quick Links</h4>
@@ -511,20 +810,20 @@
                     <li><button onclick="switchSection('explore')" class="hover:text-goldLight transition">Explore Collection</button></li>
                     <li><button onclick="switchSection('tryon')" class="hover:text-goldLight transition">AI Virtual Try-On</button></li>
                     <li><button onclick="switchSection('policies')" class="hover:text-goldLight transition">Policies & Protection</button></li>
-                    <li><button onclick="openListDressModal()" class="hover:text-goldLight transition">List Your Dress</button></li>
+                    <li><button onclick="openUploadHub('seller')" class="hover:text-goldLight transition">List / Request Dress</button></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-semibold text-goldLight mb-3 text-xs uppercase tracking-wider">Top Cities Served</h4>
-                <p class="text-xs text-ivory/70 leading-relaxed">Karachi • Lahore • Islamabad • Rawalpindi • Hyderabad • Multan • Faisalabad • Peshawar</p>
+                <p class="text-xs text-ivory/70 leading-relaxed">Karachi • Lahore • Islamabad • Rawalpindi • Sukkur • Khairpur • Multan • Faisalabad</p>
             </div>
             <div>
                 <h4 class="font-semibold text-goldLight mb-3 text-xs uppercase tracking-wider">Payment Methods</h4>
                 <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-                    <span class="px-2.5 py-1 rounded bg-white/10 border border-gold/25">Cash on Delivery</span>
-                    <span class="px-2.5 py-1 rounded bg-white/10 border border-gold/25">JazzCash</span>
-                    <span class="px-2.5 py-1 rounded bg-white/10 border border-gold/25">EasyPaisa</span>
-                    <span class="px-2.5 py-1 rounded bg-white/10 border border-gold/25">Bank Transfer</span>
+                    <span class="px-2.5 py-1 rounded bg-white/10 border border-roseGold/30">Cash on Delivery</span>
+                    <span class="px-2.5 py-1 rounded bg-white/10 border border-roseGold/30">JazzCash</span>
+                    <span class="px-2.5 py-1 rounded bg-white/10 border border-roseGold/30">EasyPaisa</span>
+                    <span class="px-2.5 py-1 rounded bg-white/10 border border-roseGold/30">Bank Transfer</span>
                 </div>
             </div>
         </div>
@@ -533,184 +832,147 @@
         </div>
     </footer>
 
-    <!-- DRESS DETAILS MODAL -->
-    <div id="detailsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emeraldDeep/70 backdrop-blur-sm">
-        <div class="bg-ivory w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-gold/40 max-h-[92vh] flex flex-col">
-            <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-gold/20">
+    <!-- DRESS DETAILS MODAL (WITH FULL RATINGS & COMMENTS) -->
+    <div id="detailsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-wineDeep/75 backdrop-blur-sm">
+        <div class="bg-ivory w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-roseGold/40 max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-roseGold/20">
                 <div>
-                    <p id="modalBrand" class="text-xs uppercase tracking-widest text-gold font-bold"></p>
-                    <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-emeraldRoyal"></h3>
+                    <p id="modalBrand" class="text-xs uppercase tracking-widest text-roseGold font-bold"></p>
+                    <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-wineRoyal"></h3>
                 </div>
-                <button onclick="closeDetailsModal()" class="p-2 rounded-full hover:bg-ivoryWarm text-emeraldRoyal transition">
+                <button onclick="closeDetailsModal()" class="p-2 rounded-full hover:bg-ivoryWarm text-wineRoyal transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="overflow-y-auto p-6 grid md:grid-cols-2 gap-6">
-                <!-- Left Image -->
-                <div class="space-y-3">
-                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-br from-emeraldRoyal to-amber-900 border border-gold/30 relative">
-                        <img id="modalImage" src="" alt="" class="w-full h-full object-cover object-top" onerror="this.style.opacity='0'">
-                        <span id="modalCondition" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emeraldDeep/85 text-goldLight text-xs font-semibold border border-gold/40"></span>
+            <div class="overflow-y-auto p-6 space-y-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Left Image -->
+                    <div class="space-y-3">
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-br from-wineRoyal to-roseGold border border-roseGold/30 relative">
+                            <img id="modalImage" src="" alt="" class="w-full h-full object-cover object-top" onerror="this.style.opacity='0'">
+                            <span id="modalCondition" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-wineDeep/85 text-goldLight text-xs font-semibold border border-gold/40"></span>
+                        </div>
+                        <button id="modalTryOnBtn" class="w-full py-3 rounded-xl bg-goldPale text-wineRoyal border border-roseGold/40 font-bold text-sm hover:bg-roseGold/20 transition flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-roseGold"></i>
+                            Try This Dress On Me (AI)
+                        </button>
                     </div>
-                    <button id="modalTryOnBtn" class="w-full py-3 rounded-xl bg-goldPale text-emeraldRoyal border border-gold/40 font-bold text-sm hover:bg-gold/25 transition flex items-center justify-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
-                        Try This Dress On Me (AI)
-                    </button>
+
+                    <!-- Right Details -->
+                    <div class="flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldPale text-wineRoyal border border-roseGold/35 text-xs font-semibold">
+                                    <i data-lucide="droplets" class="w-3.5 h-3.5 text-roseGold"></i>
+                                    Free Dry Cleaning
+                                </span>
+                                <span id="modalCategory" class="px-3 py-1 rounded-full bg-ivoryWarm text-charcoal text-xs font-medium"></span>
+                                <span id="modalRatingBadge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold"></span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white border border-roseGold/25 space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-charcoal/60">Original Retail Value</span>
+                                    <span id="modalRetail" class="line-through text-rose-700 font-medium"></span>
+                                </div>
+                                <div class="flex justify-between text-base">
+                                    <span class="font-semibold text-wineRoyal">Rental Fee</span>
+                                    <span id="modalRentFee" class="font-bold text-wineRoyal text-lg"></span>
+                                </div>
+                                <div id="modalSellRow" class="hidden justify-between text-sm pt-1 border-t border-roseGold/15">
+                                    <span class="font-semibold text-roseGold">Buy It Directly Price</span>
+                                    <span id="modalSellFee" class="font-bold text-wineRoyal"></span>
+                                </div>
+                                <div class="flex justify-between text-xs pt-2 border-t border-roseGold/15">
+                                    <span class="text-charcoal/70">Refundable Security Deposit</span>
+                                    <span id="modalDeposit" class="font-semibold text-charcoal"></span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-wineRoyal mb-1.5">Fabric & Craftsmanship</h4>
+                                <p id="modalFabric" class="text-sm text-charcoal/80 leading-relaxed bg-white p-3 rounded-xl border border-roseGold/15"></p>
+                            </div>
+
+                            <!-- Rental Duration Picker -->
+                            <div id="modalDurationBlock">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-wineRoyal mb-2">Rental Period</h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button id="dur3Btn" onclick="setModalDuration(3)" class="py-2.5 px-3 rounded-xl border-2 border-wineRoyal bg-wineRoyal text-ivory text-sm font-semibold transition">
+                                        3 Days <span class="block text-[11px] font-normal text-goldLight">Standard Event</span>
+                                    </button>
+                                    <button id="dur5Btn" onclick="setModalDuration(5)" class="py-2.5 px-3 rounded-xl border-2 border-roseGold/30 bg-white text-wineRoyal text-sm font-semibold transition">
+                                        5 Days <span class="block text-[11px] font-normal text-charcoal/60">1.4x Extended</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Size Selector -->
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-wineRoyal mb-2">Select Size</h4>
+                                <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+
+                        <button id="modalAddBagBtn" class="w-full py-3.5 rounded-xl bg-wineRoyal text-ivory font-bold text-sm hover:bg-wineSoft transition shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i>
+                            Add to Rental Bag
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Right Details -->
-                <div class="flex flex-col justify-between space-y-5">
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emeraldRoyal border border-emerald-200 text-xs font-semibold">
-                                <i data-lucide="droplets" class="w-3.5 h-3.5 text-emeraldRoyal"></i>
-                                Free Dry Cleaning Included
-                            </span>
-                            <span id="modalCategory" class="px-3 py-1 rounded-full bg-ivoryWarm text-slate-700 text-xs font-medium"></span>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-white border border-gold/25 space-y-2">
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Original Retail Value</span>
-                                <span id="modalRetail" class="line-through text-rose-600 font-medium"></span>
-                            </div>
-                            <div class="flex justify-between text-base">
-                                <span class="font-semibold text-emeraldRoyal">Rental Fee</span>
-                                <span id="modalRentFee" class="font-bold text-emeraldRoyal text-lg"></span>
-                            </div>
-                            <div class="flex justify-between text-xs pt-2 border-t border-gold/15">
-                                <span class="text-slate-600">Refundable Security Deposit</span>
-                                <span id="modalDeposit" class="font-semibold text-slate-800"></span>
-                            </div>
-                        </div>
-
+                <!-- RATINGS & COMMENTS SECTION -->
+                <div class="border-t border-roseGold/25 pt-6 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-emeraldRoyal mb-1.5">Fabric & Craftsmanship</h4>
-                            <p id="modalFabric" class="text-sm text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-gold/15"></p>
+                            <h4 class="font-serif text-2xl font-bold text-wineRoyal">Reviews & Comments</h4>
+                            <p id="modalReviewSummary" class="text-xs text-charcoal/70 mt-0.5"></p>
                         </div>
-
-                        <!-- Rental Duration Picker -->
-                        <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-emeraldRoyal mb-2">Rental Period</h4>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button id="dur3Btn" onclick="setModalDuration(3)" class="py-2.5 px-3 rounded-xl border-2 border-emeraldRoyal bg-emeraldRoyal text-ivory text-sm font-semibold transition">
-                                    3 Days <span class="block text-[11px] font-normal text-goldLight">Standard Event</span>
-                                </button>
-                                <button id="dur5Btn" onclick="setModalDuration(5)" class="py-2.5 px-3 rounded-xl border-2 border-gold/30 bg-white text-emeraldRoyal text-sm font-semibold transition">
-                                    5 Days <span class="block text-[11px] font-normal text-slate-500">+35% Extended</span>
-                                </button>
+                        <div id="modalBigRating" class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-roseGold/30">
+                            <span class="text-2xl font-bold text-wineRoyal">4.9</span>
+                            <div>
+                                <div class="text-amber-500 text-xs tracking-wider">★★★★★</div>
+                                <div class="text-[10px] text-charcoal/60">Verified Renters</div>
                             </div>
-                        </div>
-
-                        <!-- Size Selector -->
-                        <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-emeraldRoyal mb-2">Select Size</h4>
-                            <div id="modalSizes" class="flex flex-wrap gap-2"></div>
                         </div>
                     </div>
 
-                    <button id="modalAddBagBtn" class="w-full py-3.5 rounded-xl bg-emeraldRoyal text-ivory font-bold text-sm hover:bg-emeraldSoft transition shadow-lg flex items-center justify-center gap-2">
-                        <i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i>
-                        Add to Rental Bag
-                    </button>
+                    <!-- Existing Reviews List -->
+                    <div id="modalReviewsList" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Add Review Form -->
+                    <form id="reviewForm" onsubmit="submitReview(event)" class="bg-white p-5 rounded-2xl border border-roseGold/30 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h5 class="font-serif text-lg font-bold text-wineRoyal">Write a Review</h5>
+                            <div class="flex items-center gap-1" id="starPicker">
+                                <span class="text-xs font-semibold text-charcoal/70 mr-1">Your Rating:</span>
+                                <button type="button" onclick="setReviewStars(1)" data-star="1" class="star-btn text-xl text-amber-500">★</button>
+                                <button type="button" onclick="setReviewStars(2)" data-star="2" class="star-btn text-xl text-amber-500">★</button>
+                                <button type="button" onclick="setReviewStars(3)" data-star="3" class="star-btn text-xl text-amber-500">★</button>
+                                <button type="button" onclick="setReviewStars(4)" data-star="4" class="star-btn text-xl text-amber-500">★</button>
+                                <button type="button" onclick="setReviewStars(5)" data-star="5" class="star-btn text-xl text-amber-500">★</button>
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input id="revName" type="text" required placeholder="Your Name (e.g., Ayesha K.)" class="px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                            <input id="revCity" type="text" required placeholder="City (e.g., Lahore, Sukkur)" class="px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold">
+                        </div>
+                        <textarea id="revComment" rows="2" required placeholder="Share your thoughts on fit, fabric quality, cleanliness & delivery..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold"></textarea>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-wineRoyal text-ivory text-xs font-bold hover:bg-wineSoft transition shadow">
+                            Post Review
+                        </button>
+                    </form>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- LIST YOUR DRESS MODAL -->
-    <div id="listDressModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emeraldDeep/70 backdrop-blur-sm">
-        <div class="bg-ivory w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-gold/40 max-h-[92vh] flex flex-col">
-            <div class="flex items-center justify-between px-6 py-4 bg-emeraldRoyal text-ivory">
-                <div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold">List Your Dress on Pehnao</h3>
-                    <p class="text-xs text-goldLight">Turn your worn-once couture into recurring income</p>
-                </div>
-                <button onclick="closeListDressModal()" class="p-2 rounded-full hover:bg-white/10 text-ivory transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form id="listDressForm" onsubmit="submitListedDress(event)" class="overflow-y-auto p-6 space-y-4">
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">Designer Brand *</label>
-                        <select id="listBrand" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                            <option value="Sana Safinaz">Sana Safinaz</option>
-                            <option value="Maria.B">Maria.B</option>
-                            <option value="Faraz Manan">Faraz Manan</option>
-                            <option value="Elan">Elan</option>
-                            <option value="Nomi Ansari">Nomi Ansari</option>
-                            <option value="HSY">HSY</option>
-                            <option value="Hussain Rehar">Hussain Rehar</option>
-                            <option value="Suffuse">Suffuse</option>
-                            <option value="Asim Jofa">Asim Jofa</option>
-                            <option value="Sapphire">Sapphire</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">Category *</label>
-                        <select id="listCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                            <option value="Bridal (Barat/Walima)">Bridal (Barat/Walima)</option>
-                            <option value="Mehndi & Mayoun">Mehndi & Mayoun</option>
-                            <option value="Party & Festive">Party & Festive</option>
-                            <option value="Western / Gowns">Western / Gowns</option>
-                            <option value="Menswear (Sherwani/Prince Coat)">Menswear (Sherwani/Prince Coat)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-emeraldRoyal mb-1">Dress Title *</label>
-                    <input id="listTitle" type="text" required placeholder="e.g., Zari Velvet Barat Lehenga" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">Original Retail Price (PKR) *</label>
-                        <input id="listRetail" type="number" min="20000" required placeholder="e.g., 350000" oninput="autoSuggestRental(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">3-Day Rental Price (PKR) *</label>
-                        <input id="listRent" type="number" min="2000" required placeholder="Auto-suggested (~8%)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                        <p id="rentSuggestionHint" class="text-[11px] text-emeraldRoyal/70 mt-1">Recommended: ~8% of retail price</p>
-                    </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">Condition *</label>
-                        <select id="listCondition" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                            <option value="Worn Once • Mint">Worn Once • Mint</option>
-                            <option value="Like New • Unaltered">Like New • Unaltered</option>
-                            <option value="Gently Worn (2x)">Gently Worn (2x)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-emeraldRoyal mb-1">Upload Dress Photo</label>
-                        <input id="listPhoto" type="file" accept="image/*" onchange="previewListPhoto(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-goldPale file:text-emeraldRoyal file:font-semibold hover:file:bg-gold/25">
-                    </div>
-                </div>
-
-                <div id="listPhotoPreviewWrap" class="hidden">
-                    <img id="listPhotoPreview" class="h-32 w-24 object-cover rounded-xl border border-gold/40" alt="Preview">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-emeraldRoyal mb-1">Fabric & Embroidery Notes</label>
-                    <input id="listFabric" type="text" placeholder="e.g., Hand-embellished zardozi & dabka on pure raw silk" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-                </div>
-
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldRoyal text-ivory font-bold text-sm hover:bg-emeraldSoft transition shadow-lg">
-                    Publish Dress to Pehnao Catalog
-                </button>
-            </form>
         </div>
     </div>
 
     <!-- SLIDE-OVER RENTAL BAG DRAWER -->
-    <div id="bagBackdrop" onclick="toggleBagDrawer(false)" class="hidden fixed inset-0 z-50 bg-emeraldDeep/60 backdrop-blur-xs"></div>
-    <aside id="bagDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-ivory shadow-2xl border-l border-gold/30 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-6 py-5 bg-emeraldRoyal text-ivory flex items-center justify-between">
+    <div id="bagBackdrop" onclick="toggleBagDrawer(false)" class="hidden fixed inset-0 z-50 bg-wineDeep/60 backdrop-blur-xs"></div>
+    <aside id="bagDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-ivory shadow-2xl border-l border-roseGold/30 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 bg-wineRoyal text-ivory flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="shopping-bag" class="w-5 h-5 text-goldLight"></i>
                 <h3 class="font-serif text-xl font-bold">Your Rental Bag</h3>
@@ -720,27 +982,25 @@
             </button>
         </div>
 
-        <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-4">
-            <!-- Populated via JS -->
-        </div>
+        <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
 
-        <div class="p-5 bg-white border-t border-gold/25 space-y-3">
-            <div class="flex justify-between text-sm text-slate-600">
-                <span>Total Rental Fee</span>
-                <span id="bagRentTotal" class="font-semibold text-emeraldRoyal">Rs. 0</span>
+        <div class="p-5 bg-white border-t border-roseGold/25 space-y-3">
+            <div class="flex justify-between text-sm text-charcoal/70">
+                <span>Total Rental / Purchase</span>
+                <span id="bagRentTotal" class="font-semibold text-wineRoyal">Rs. 0</span>
             </div>
-            <div class="flex justify-between text-sm text-slate-600">
+            <div class="flex justify-between text-sm text-charcoal/70">
                 <span>Refundable Security Deposit</span>
-                <span id="bagDepositTotal" class="font-semibold text-slate-800">Rs. 0</span>
+                <span id="bagDepositTotal" class="font-semibold text-charcoal">Rs. 0</span>
             </div>
-            <div class="flex justify-between text-base font-bold text-emeraldRoyal pt-2 border-t border-gold/20">
+            <div class="flex justify-between text-base font-bold text-wineRoyal pt-2 border-t border-roseGold/20">
                 <span>Grand Total Payable</span>
                 <span id="bagGrandTotal">Rs. 0</span>
             </div>
 
             <div class="pt-1">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Payment Method</label>
-                <select id="checkoutPayment" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/30 text-xs font-semibold text-emeraldRoyal">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/60 mb-1.5">Payment Method</label>
+                <select id="checkoutPayment" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-roseGold/30 text-xs font-semibold text-wineRoyal">
                     <option value="Cash on Delivery">Cash on Delivery (COD)</option>
                     <option value="JazzCash">JazzCash Mobile Wallet</option>
                     <option value="EasyPaisa">EasyPaisa</option>
@@ -748,21 +1008,33 @@
                 </select>
             </div>
 
-            <button onclick="checkoutBag()" class="w-full py-3.5 rounded-xl bg-emeraldRoyal text-ivory font-bold text-sm hover:bg-emeraldSoft transition shadow-lg">
-                Confirm Rental Booking
+            <button onclick="checkoutBag()" class="w-full py-3.5 rounded-xl bg-wineRoyal text-ivory font-bold text-sm hover:bg-wineSoft transition shadow-lg">
+                Confirm Booking
             </button>
         </div>
     </aside>
 
     <!-- TOAST / CONFIRMATION BANNER -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-full bg-emeraldDeep text-goldLight text-sm font-semibold shadow-2xl border border-gold/50 flex items-center gap-2">
-        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-full bg-wineDeep text-goldLight text-sm font-semibold shadow-2xl border border-gold/50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-goldLight"></i>
         <span id="toastMessage"></span>
     </div>
 
     <script>
+        function formatPKR(n) {
+            return "Rs. " + Number(n || 0).toLocaleString("en-PK");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+        }
+
         // ===========================
-        // DATA: Curated Pakistani Couture Catalog
+        // DATA: Reasonable Pakistani Couture Catalog
         // ===========================
         const CATEGORIES = [
             "All",
@@ -773,33 +1045,41 @@
             "Menswear (Sherwani/Prince Coat)"
         ];
 
+        const REVIEWS_KEY = "pehnao_reviews_v2";
+        const SELLER_DRESSES_KEY = "pehnao_seller_dresses_v2";
+        const RENTER_REQUESTS_KEY = "pehnao_renter_requests_v2";
+
         let DRESSES = [
             {
                 id: 1,
                 brand: "Faraz Manan",
                 title: "Noor Mahal Ivory Bridal",
                 category: "Bridal (Barat/Walima)",
-                retailPrice: 650000,
-                rentPrice: 38000,
-                deposit: 45000,
+                listingType: "rent",
+                retailPrice: 220000,
+                rentPrice: 14500,
+                sellPrice: 0,
+                deposit: 15000,
                 sizes: ["XS", "S", "M", "Custom"],
                 condition: "Worn Once • Mint",
                 fabric: "Hand-embellished zardozi, resham, and pearls on pure raw silk with scalloped organza dupatta.",
-                gradient: "from-amber-900 via-emeraldRoyal to-stone-800",
+                gradient: "from-wineSoft via-wineRoyal to-roseGold",
                 image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
             },
             {
                 id: 2,
                 brand: "Elan",
-                title: "Zoya Emerald Walima Gown",
+                title: "Zoya Plum Walima Gown",
                 category: "Bridal (Barat/Walima)",
-                retailPrice: 480000,
-                rentPrice: 29500,
-                deposit: 35000,
+                listingType: "both",
+                retailPrice: 165000,
+                rentPrice: 11500,
+                sellPrice: 89000,
+                deposit: 12000,
                 sizes: ["S", "M", "L"],
                 condition: "Worn Once • Mint",
-                fabric: "Antique gold dabka and Swarovski crystal motifs layered over deep emerald French net.",
-                gradient: "from-emeraldDeep via-emeraldSoft to-amber-900",
+                fabric: "Antique gold dabka and crystal motifs layered over royal plum French net.",
+                gradient: "from-wineDeep via-wineSoft to-amber-900",
                 image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -807,13 +1087,15 @@
                 brand: "Nomi Ansari",
                 title: "Rang-e-Bahar Mehndi Gharara",
                 category: "Mehndi & Mayoun",
-                retailPrice: 290000,
-                rentPrice: 19500,
-                deposit: 25000,
+                listingType: "rent",
+                retailPrice: 95000,
+                rentPrice: 6800,
+                sellPrice: 0,
+                deposit: 8000,
                 sizes: ["XS", "S", "M", "L"],
                 condition: "Like New • Unaltered",
                 fabric: "Vibrant hand-dyed pure tissue gharara paired with traditional gotta patti and mirror-work choli.",
-                gradient: "from-amber-600 via-rose-700 to-emeraldRoyal",
+                gradient: "from-amber-700 via-rose-800 to-wineRoyal",
                 image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -821,13 +1103,15 @@
                 brand: "Sana Safinaz",
                 title: "Maharani Crimson Lehenga",
                 category: "Bridal (Barat/Walima)",
-                retailPrice: 520000,
-                rentPrice: 32000,
-                deposit: 40000,
+                listingType: "rent",
+                retailPrice: 185000,
+                rentPrice: 12500,
+                sellPrice: 0,
+                deposit: 13000,
                 sizes: ["S", "M", "Custom"],
                 condition: "Worn Once • Mint",
                 fabric: "Deep maroon micro-velvet lehenga featuring heirloom tilla embroidery and kiran-edged dupatta.",
-                gradient: "from-rose-950 via-red-900 to-amber-900",
+                gradient: "from-rose-950 via-wineRoyal to-amber-900",
                 image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -835,13 +1119,15 @@
                 brand: "Maria.B",
                 title: "Saffron Gold Festive Pishwas",
                 category: "Party & Festive",
-                retailPrice: 145000,
-                rentPrice: 11500,
-                deposit: 15000,
+                listingType: "both",
+                retailPrice: 48000,
+                rentPrice: 4200,
+                sellPrice: 26000,
+                deposit: 4000,
                 sizes: ["XS", "S", "M", "L"],
                 condition: "Worn Once • Mint",
                 fabric: "Flowing pure chiffon kalidar pishwas embellished with nakshi, sequins, and silk finishing.",
-                gradient: "from-amber-800 via-yellow-900 to-emeraldDeep",
+                gradient: "from-amber-800 via-wineSoft to-wineDeep",
                 image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -849,41 +1135,47 @@
                 brand: "Hussain Rehar",
                 title: "Midnight Couture Evening Gown",
                 category: "Western / Gowns",
-                retailPrice: 210000,
-                rentPrice: 15500,
-                deposit: 20000,
+                listingType: "rent",
+                retailPrice: 42000,
+                rentPrice: 3800,
+                sellPrice: 0,
+                deposit: 3500,
                 sizes: ["XS", "S", "M"],
                 condition: "Like New",
                 fabric: "Sculpted silk satin evening gown with metallic hand-beaded cape drape.",
-                gradient: "from-slate-900 via-emeraldDeep to-amber-900",
+                gradient: "from-charcoal via-wineDeep to-roseGold",
                 image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80"
             },
             {
                 id: 7,
                 brand: "HSY",
-                title: "Shahi Emerald Prince Sherwani",
+                title: "Shahi Burgundy Prince Sherwani",
                 category: "Menswear (Sherwani/Prince Coat)",
-                retailPrice: 320000,
-                rentPrice: 21000,
-                deposit: 25000,
+                listingType: "rent",
+                retailPrice: 110000,
+                rentPrice: 8500,
+                sellPrice: 0,
+                deposit: 9000,
                 sizes: ["S", "M", "L", "Custom"],
                 condition: "Worn Once • Mint",
                 fabric: "Structured Jamawar sherwani with hand-crafted antique brass buttons and silk pocket square.",
-                gradient: "from-emeraldDeep via-slate-900 to-amber-950",
+                gradient: "from-wineDeep via-charcoal to-amber-950",
                 image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
             },
             {
                 id: 8,
                 brand: "Suffuse",
-                title: "Chandni Pastel Walima Maxi",
+                title: "Chandni Pastel Formal Maxi",
                 category: "Party & Festive",
-                retailPrice: 185000,
-                rentPrice: 13800,
-                deposit: 18000,
+                listingType: "rent",
+                retailPrice: 55000,
+                rentPrice: 4800,
+                sellPrice: 0,
+                deposit: 4500,
                 sizes: ["S", "M", "L"],
                 condition: "Worn Once • Mint",
                 fabric: "Powder ivory organza maxi adorned with delicate French knots, cutdana, and silver zari.",
-                gradient: "from-stone-600 via-emeraldSoft to-amber-800",
+                gradient: "from-stone-600 via-wineSoft to-roseGold",
                 image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -891,13 +1183,15 @@
                 brand: "Asim Jofa",
                 title: "Roshni Marigold Mayoun Suit",
                 category: "Mehndi & Mayoun",
-                retailPrice: 115000,
-                rentPrice: 8900,
-                deposit: 12000,
+                listingType: "rent",
+                retailPrice: 32000,
+                rentPrice: 2800,
+                sellPrice: 0,
+                deposit: 3000,
                 sizes: ["XS", "S", "M", "L"],
                 condition: "Like New",
                 fabric: "Bright mustard raw silk shirt with crushed tissue sharara and handcrafted kiran borders.",
-                gradient: "from-amber-700 via-orange-800 to-emeraldRoyal",
+                gradient: "from-amber-700 via-rose-900 to-wineRoyal",
                 image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80"
             },
             {
@@ -905,16 +1199,40 @@
                 brand: "Sapphire",
                 title: "Velvet Noir Cocktail Gown",
                 category: "Western / Gowns",
-                retailPrice: 95000,
-                rentPrice: 7500,
-                deposit: 10000,
+                listingType: "sale",
+                retailPrice: 22000,
+                rentPrice: 2200,
+                sellPrice: 11500,
+                deposit: 2500,
                 sizes: ["S", "M", "L"],
                 condition: "Worn Once • Mint",
                 fabric: "Plush obsidian silk-velvet western drape gown with subtle champagne gold beadwork.",
-                gradient: "from-zinc-900 via-emeraldDeep to-stone-800",
+                gradient: "from-zinc-900 via-wineDeep to-stone-800",
                 image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80"
             }
         ];
+
+        const DEFAULT_REVIEWS = {
+            1: [
+                { name: "Ayesha K.", city: "Lahore", rating: 5, date: "Dec 12, 2026", comment: "Wore this for my sister's Walima! Fabric looked brand new, super clean and zero stains." },
+                { name: "Sana R.", city: "Sukkur", rating: 5, date: "Nov 28, 2026", comment: "Unbelievable price compared to buying. Deposit was refunded in 24 hours." }
+            ],
+            2: [
+                { name: "Hira M.", city: "Karachi", rating: 5, date: "Dec 05, 2026", comment: "Royal plum color looks gorgeous in evening lighting. Fit was true to size." }
+            ],
+            3: [
+                { name: "Zainab A.", city: "Islamabad", rating: 5, date: "Dec 02, 2026", comment: "Perfect mehndi vibe! Everyone thought I bought it fresh from the studio." }
+            ],
+            4: [
+                { name: "Mahnoor S.", city: "Multan", rating: 4, date: "Nov 19, 2026", comment: "Heavy velvet work and rich crimson shade. Slightly long for 5'2\" so wore high heels." }
+            ],
+            5: [
+                { name: "Fatima N.", city: "Khairpur", rating: 5, date: "Dec 10, 2026", comment: "Rs. 4,200 for a Maria.B pishwas is a steal! Fast delivery and neat packaging." }
+            ]
+        };
+
+        let REVIEWS = {};
+        let selectedReviewStars = 5;
 
         // App State
         let activeCategory = "All";
@@ -923,18 +1241,385 @@
         let activeModalDress = null;
         let modalDuration = 3;
         let modalSelectedSize = "M";
-        let listPhotoDataUrl = null;
+        let hubSellerPhotoUrl = null;
+        let hubRequestPhotoUrl = null;
 
-        // Format PKR Currency
-        const formatPKR = (amount) => "Rs. " + Number(amount).toLocaleString("en-PK");
+        const DEFAULT_REQUESTS = [
+            {
+                id: 901,
+                name: "Sana Tariq",
+                contact: "0300-8812345",
+                city: "Karachi",
+                brandStyle: "Faraz Manan Ivory Barat Lehenga",
+                occasion: "Bridal (Barat/Walima)",
+                eventDate: "2027-01-18",
+                size: "M",
+                budget: 13000,
+                notes: "Looking for pure raw silk or organza with pearl/zardozi detailing.",
+                image: ""
+            },
+            {
+                id: 902,
+                name: "Zainab Malik",
+                contact: "0321-4455667",
+                city: "Lahore",
+                brandStyle: "Nomi Ansari Multi-Color Mehndi Gharara",
+                occasion: "Mehndi & Mayoun",
+                eventDate: "2027-02-05",
+                size: "S",
+                budget: 6500,
+                notes: "Bright yellow/green/pink shades preferred with mirror work.",
+                image: ""
+            },
+            {
+                id: 903,
+                name: "Mahnoor Ali",
+                contact: "0333-7788990",
+                city: "Khairpur",
+                brandStyle: "Elan Silver Walima Maxi",
+                occasion: "Bridal (Barat/Walima)",
+                eventDate: "2027-01-29",
+                size: "M",
+                budget: 11000,
+                notes: "Full sleeves or netted cape preferred. Can arrange insured delivery from Sukkur/Karachi.",
+                image: ""
+            }
+        ];
 
-        // Toast Notification
-        function showToast(msg) {
-            const toast = document.getElementById("toast");
-            document.getElementById("toastMessage").textContent = msg;
-            toast.classList.remove("hidden");
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+        let RENTER_REQUESTS = [];
+
+        function loadPersistedData() {
+            try {
+                const savedDresses = JSON.parse(localStorage.getItem(SELLER_DRESSES_KEY) || "[]");
+                if (Array.isArray(savedDresses) && savedDresses.length > 0) {
+                    const existingIds = new Set(DRESSES.map(d => d.id));
+                    savedDresses.forEach(d => {
+                        if (!existingIds.has(d.id)) DRESSES.unshift(d);
+                    });
+                }
+                const savedReqs = JSON.parse(localStorage.getItem(RENTER_REQUESTS_KEY) || "null");
+                RENTER_REQUESTS = Array.isArray(savedReqs) && savedReqs.length > 0 ? savedReqs : [...DEFAULT_REQUESTS];
+
+                const savedRevs = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "null");
+                REVIEWS = savedRevs && typeof savedRevs === "object" ? savedRevs : { ...DEFAULT_REVIEWS };
+            } catch (e) {
+                RENTER_REQUESTS = [...DEFAULT_REQUESTS];
+                REVIEWS = { ...DEFAULT_REVIEWS };
+            }
+        }
+
+        function getDressRatingStats(dressId) {
+            const list = REVIEWS[dressId] || [];
+            if (list.length === 0) return { avg: 4.8, count: 0 };
+            const sum = list.reduce((a, r) => a + Number(r.rating || 5), 0);
+            return { avg: (sum / list.length).toFixed(1), count: list.length };
+        }
+
+        function setReviewStars(stars) {
+            selectedReviewStars = stars;
+            document.querySelectorAll("#starPicker .star-btn").forEach(btn => {
+                const val = Number(btn.dataset.star);
+                btn.classList.toggle("text-amber-500", val <= stars);
+                btn.classList.toggle("text-stone-300", val > stars);
+            });
+        }
+
+        function renderModalReviews(dressId) {
+            const list = REVIEWS[dressId] || [];
+            const stats = getDressRatingStats(dressId);
+            document.getElementById("modalRatingBadge").textContent = `★ ${stats.avg} (${stats.count} ${stats.count === 1 ? "review" : "reviews"})`;
+            document.getElementById("modalReviewSummary").textContent = stats.count
+                ? `Showing ${stats.count} verified renter review${stats.count === 1 ? "" : "s"}`
+                : "Be the first to review this outfit!";
+            document.getElementById("modalBigRating").innerHTML = `
+                <span class="text-2xl font-bold text-wineRoyal">${stats.avg}</span>
+                <div>
+                    <div class="text-amber-500 text-xs tracking-wider">${"★".repeat(Math.round(stats.avg))}${"☆".repeat(5 - Math.round(stats.avg))}</div>
+                    <div class="text-[10px] text-charcoal/60">${stats.count} Review${stats.count === 1 ? "" : "s"}</div>
+                </div>
+            `;
+
+            const container = document.getElementById("modalReviewsList");
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-charcoal/60 italic bg-white p-4 rounded-xl border border-roseGold/15">No reviews yet. Share your experience after renting!</p>`;
+                return;
+            }
+            container.innerHTML = list.map(r => `
+                <div class="bg-white p-4 rounded-2xl border border-roseGold/20 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-sm font-bold text-wineRoyal">${r.name}</span>
+                            <span class="text-xs text-charcoal/60 ml-1.5">• ${r.city}</span>
+                        </div>
+                        <span class="text-[11px] text-charcoal/50">${r.date}</span>
+                    </div>
+                    <div class="text-amber-500 text-xs">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+                    <p class="text-xs text-charcoal/80 leading-relaxed">${r.comment}</p>
+                </div>
+            `).join("");
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            if (!activeModalDress) return;
+            const name = document.getElementById("revName").value.trim();
+            const city = document.getElementById("revCity").value.trim();
+            const comment = document.getElementById("revComment").value.trim();
+            const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+            if (!REVIEWS[activeModalDress.id]) REVIEWS[activeModalDress.id] = [];
+            REVIEWS[activeModalDress.id].unshift({
+                name,
+                city,
+                rating: selectedReviewStars,
+                date: today,
+                comment
+            });
+
+            try {
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(REVIEWS));
+            } catch (err) {}
+
+            document.getElementById("reviewForm").reset();
+            setReviewStars(5);
+            renderModalReviews(activeModalDress.id);
+            renderCatalog();
+            showToast("Thank you! Your review & rating have been posted.");
+        }
+
+        function toggleSellPriceField(type) {
+            document.getElementById("sRentWrap").classList.toggle("hidden", type === "sale");
+            document.getElementById("sDepositWrap").classList.toggle("hidden", type === "sale");
+            document.getElementById("sSellWrap").classList.toggle("hidden", type === "rent");
+        }
+
+        function setAppMode(mode) {
+            const renterBtn = document.getElementById("modeRenterBtn");
+            const sellerBtn = document.getElementById("modeSellerBtn");
+            const heroRow = document.getElementById("heroActionRow");
+            if (mode === "seller") {
+                sellerBtn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gold text-wineDeep transition shadow flex items-center gap-1.5";
+                renterBtn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-1.5";
+                heroRow.innerHTML = `
+                    <button onclick="openUploadHub('seller')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition shadow-lg">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        List My Dress
+                    </button>
+                    <a href="#requests-board-anchor" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-ivory border border-goldLight/40 font-semibold text-sm transition backdrop-blur-sm">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-goldLight"></i>
+                        Browse ISO Requests
+                    </a>
+                `;
+                switchUploadTab("seller");
+            } else {
+                renterBtn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gold text-wineDeep transition shadow flex items-center gap-1.5";
+                sellerBtn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-1.5";
+                heroRow.innerHTML = `
+                    <a href="#catalog-grid-anchor" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-wineDeep font-bold text-sm hover:bg-goldLight transition shadow-lg">
+                        <i data-lucide="gem" class="w-4 h-4"></i>
+                        Browse Couture
+                    </a>
+                    <button onclick="switchSection('tryon')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-ivory border border-goldLight/40 font-semibold text-sm transition backdrop-blur-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-goldLight"></i>
+                        Try On With AI
+                    </button>
+                    <button onclick="openUploadHub('request')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-wineDeep/85 hover:bg-wineDeep text-goldLight border border-roseGold/45 font-semibold text-sm transition">
+                        <i data-lucide="search-check" class="w-4 h-4"></i>
+                        Request a Dress
+                    </button>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function openUploadHub(tab = "seller") {
+            switchSection("explore");
+            switchUploadTab(tab);
+            setTimeout(() => {
+                document.getElementById("upload-hub-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 80);
+        }
+
+        function switchUploadTab(tab) {
+            const isSeller = tab === "seller";
+            document.getElementById("sellerHubForm").classList.toggle("hidden", !isSeller);
+            document.getElementById("renterRequestForm").classList.toggle("hidden", isSeller);
+            document.getElementById("hubTabSeller").className = isSeller
+                ? "px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-wineDeep transition flex items-center gap-2"
+                : "px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-2";
+            document.getElementById("hubTabRequest").className = !isSeller
+                ? "px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-wineDeep transition flex items-center gap-2"
+                : "px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ivory/85 hover:text-goldLight transition flex items-center gap-2";
+        }
+
+        function autoCalcSellerPricing(retail) {
+            const val = Number(retail);
+            if (val > 0) {
+                const rent = Math.max(1500, Math.round((val * 0.07) / 500) * 500);
+                const dep = Math.max(2000, Math.round((rent * 1.1) / 500) * 500);
+                document.getElementById("sRent").value = rent;
+                document.getElementById("sDeposit").value = dep;
+                document.getElementById("sSellPrice").value = Math.round((val * 0.55) / 1000) * 1000;
+                updateSellerPayoutPreview();
+            }
+        }
+
+        function updateSellerPayoutPreview() {
+            const rent = Number(document.getElementById("sRent").value) || 0;
+            const payout = Math.round(rent * 0.85);
+            document.getElementById("sPayoutHint").textContent = `Seller Payout (85%): ${formatPKR(payout)}`;
+        }
+
+        function previewHubPhoto(e, type) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                if (type === "seller") {
+                    hubSellerPhotoUrl = ev.target.result;
+                    document.getElementById("sPhotoPreview").src = hubSellerPhotoUrl;
+                    document.getElementById("sPhotoPreviewWrap").classList.remove("hidden");
+                } else {
+                    hubRequestPhotoUrl = ev.target.result;
+                    document.getElementById("rPhotoPreview").src = hubRequestPhotoUrl;
+                    document.getElementById("rPhotoPreviewWrap").classList.remove("hidden");
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitSellerListing(e) {
+            e.preventDefault();
+            const listingType = document.querySelector('input[name="sListingType"]:checked').value;
+            const sellerName = document.getElementById("sName").value.trim();
+            const contact = document.getElementById("sContact").value.trim();
+            const city = document.getElementById("sCity").value;
+            const title = document.getElementById("sTitle").value.trim();
+            const brand = document.getElementById("sBrand").value;
+            const category = document.getElementById("sCategory").value;
+            const sizes = document.getElementById("sSizes").value.split(",").map(s => s.trim()).filter(Boolean);
+            const retailPrice = Number(document.getElementById("sRetail").value);
+            const rentPrice = Number(document.getElementById("sRent").value) || Math.round(retailPrice * 0.07);
+            const deposit = Number(document.getElementById("sDeposit").value) || Math.round(rentPrice * 1.1);
+            const sellPrice = Number(document.getElementById("sSellPrice").value) || Math.round(retailPrice * 0.55);
+            const fabric = document.getElementById("sCareNotes").value.trim() || `Listed by ${sellerName} (${city}) • Contact: ${contact}.`;
+
+            const newDress = {
+                id: Date.now(),
+                brand,
+                title,
+                category,
+                listingType,
+                retailPrice,
+                rentPrice,
+                sellPrice,
+                deposit,
+                sizes: sizes.length ? sizes : ["M"],
+                condition: "New Seller Listing",
+                fabric,
+                isSellerListed: true,
+                sellerName,
+                contact,
+                city,
+                gradient: "from-wineRoyal via-wineSoft to-roseGold",
+                image: hubSellerPhotoUrl || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
+            };
+
+            DRESSES.unshift(newDress);
+            try {
+                const existing = JSON.parse(localStorage.getItem(SELLER_DRESSES_KEY) || "[]");
+                existing.unshift(newDress);
+                localStorage.setItem(SELLER_DRESSES_KEY, JSON.stringify(existing));
+            } catch (err) {}
+
+            document.getElementById("sellerHubForm").reset();
+            document.getElementById("sPhotoPreviewWrap").classList.add("hidden");
+            hubSellerPhotoUrl = null;
+            toggleSellPriceField("rent");
+            updateSellerPayoutPreview();
+            resetFilters();
+            showToast(`"${title}" published! Now live in the catalog.`);
+            document.getElementById("catalog-grid-anchor")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function submitRenterRequest(e) {
+            e.preventDefault();
+            const newReq = {
+                id: Date.now(),
+                name: document.getElementById("rName").value.trim(),
+                contact: document.getElementById("rContact").value.trim(),
+                city: document.getElementById("rCity").value,
+                brandStyle: document.getElementById("rBrandStyle").value.trim(),
+                occasion: document.getElementById("rOccasion").value,
+                eventDate: document.getElementById("rEventDate").value,
+                size: document.getElementById("rSize").value,
+                budget: Number(document.getElementById("rBudget").value),
+                notes: document.getElementById("rNotes").value.trim(),
+                image: hubRequestPhotoUrl || ""
+            };
+
+            RENTER_REQUESTS.unshift(newReq);
+            try {
+                localStorage.setItem(RENTER_REQUESTS_KEY, JSON.stringify(RENTER_REQUESTS));
+            } catch (err) {}
+
+            document.getElementById("renterRequestForm").reset();
+            document.getElementById("rPhotoPreviewWrap").classList.add("hidden");
+            hubRequestPhotoUrl = null;
+            renderRequestsBoard();
+            showToast(`ISO Request posted! Sellers can now offer their dress.`);
+            document.getElementById("requests-board-anchor")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderRequestsBoard() {
+            const grid = document.getElementById("requestsBoardGrid");
+            if (!grid) return;
+            grid.innerHTML = RENTER_REQUESTS.map(req => `
+                <article class="bg-white rounded-3xl p-5 border border-roseGold/30 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-goldPale text-wineRoyal text-[10px] font-bold uppercase tracking-wider border border-roseGold/30">
+                                    ISO • ${req.occasion}
+                                </span>
+                                <h3 class="font-serif text-lg font-bold text-wineRoyal mt-2">${req.brandStyle}</h3>
+                            </div>
+                            ${req.image ? `<img src="${req.image}" alt="Reference" class="w-14 h-16 object-cover rounded-xl border border-roseGold/40 shrink-0">` : ""}
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-ivory p-3 rounded-2xl border border-roseGold/15">
+                            <div><span class="text-charcoal/60">Renter:</span> <strong class="text-wineRoyal">${req.name}</strong></div>
+                            <div><span class="text-charcoal/60">City:</span> <strong class="text-wineRoyal">${req.city}</strong></div>
+                            <div><span class="text-charcoal/60">Size:</span> <strong class="text-wineRoyal">${req.size}</strong></div>
+                            <div><span class="text-charcoal/60">Event:</span> <strong class="text-wineRoyal">${req.eventDate || "Flexible"}</strong></div>
+                        </div>
+                        <p class="text-xs text-charcoal/75 leading-relaxed">${req.notes || "Looking for an authentic, mint-condition outfit."}</p>
+                    </div>
+                    <div class="pt-3 border-t border-roseGold/15 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-charcoal/60 font-bold">Max 3-Day Budget</p>
+                            <p class="text-base font-bold text-wineRoyal">${formatPKR(req.budget)}</p>
+                        </div>
+                        <button onclick="offerDressForRequest(${req.id})" class="px-4 py-2.5 rounded-xl bg-wineRoyal text-ivory text-xs font-bold hover:bg-wineSoft transition">
+                            Offer My Dress
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function offerDressForRequest(reqId) {
+            const req = RENTER_REQUESTS.find(r => r.id === reqId);
+            if (!req) return;
+            openUploadHub("seller");
+            document.getElementById("sTitle").value = req.brandStyle;
+            document.getElementById("sCategory").value = req.occasion;
+            document.getElementById("sSizes").value = req.size;
+            document.getElementById("sCity").value = req.city;
+            document.getElementById("sRent").value = req.budget;
+            document.getElementById("sRetail").value = Math.round(req.budget / 0.07 / 5000) * 5000;
+            document.getElementById("sDeposit").value = Math.round(req.budget * 1.1 / 500) * 500;
+            updateSellerPayoutPreview();
+            showToast(`Pre-filled Seller form to offer your dress to ${req.name}!`);
         }
 
         // Section Switching
@@ -959,8 +1644,8 @@
                 const isActive = cat === activeCategory;
                 return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
                     isActive
-                        ? "bg-emeraldRoyal text-ivory border-emeraldRoyal shadow-md"
-                        : "bg-white text-emeraldRoyal border-gold/30 hover:border-gold hover:bg-goldPale/50"
+                        ? "bg-wineRoyal text-ivory border-wineRoyal shadow-md"
+                        : "bg-white text-wineRoyal border-roseGold/30 hover:border-roseGold hover:bg-goldPale"
                 }">${cat}</button>`;
             }).join("");
         }
@@ -980,6 +1665,8 @@
             activeCategory = "All";
             searchQuery = "";
             document.getElementById("brandFilter").value = "All";
+            document.getElementById("typeFilter").value = "All";
+            document.getElementById("sortFilter").value = "featured";
             document.getElementById("searchInput").value = "";
             renderCategoryPills();
             renderCatalog();
@@ -988,16 +1675,26 @@
         // Render Catalog Grid
         function renderCatalog() {
             const brand = document.getElementById("brandFilter").value;
-            const filtered = DRESSES.filter(d => {
+            const lType = document.getElementById("typeFilter").value;
+            const sortBy = document.getElementById("sortFilter").value;
+
+            let filtered = DRESSES.filter(d => {
                 const matchCat = activeCategory === "All" || d.category === activeCategory;
                 const matchBrand = brand === "All" || d.brand === brand;
+                const matchType = lType === "All" || d.listingType === lType || d.listingType === "both";
                 const matchSearch = !searchQuery ||
                     d.title.toLowerCase().includes(searchQuery) ||
                     d.brand.toLowerCase().includes(searchQuery) ||
                     d.category.toLowerCase().includes(searchQuery) ||
                     d.fabric.toLowerCase().includes(searchQuery);
-                return matchCat && matchBrand && matchSearch;
+                return matchCat && matchBrand && matchType && matchSearch;
             });
+
+            if (sortBy === "price_asc") {
+                filtered.sort((a, b) => a.rentPrice - b.rentPrice);
+            } else if (sortBy === "rating_desc") {
+                filtered.sort((a, b) => Number(getDressRatingStats(b.id).avg) - Number(getDressRatingStats(a.id).avg));
+            }
 
             document.getElementById("catalogCount").textContent = `${filtered.length} Couture Piece${filtered.length === 1 ? "" : "s"}`;
             const grid = document.getElementById("catalogGrid");
@@ -1012,44 +1709,49 @@
 
             grid.innerHTML = filtered.map(d => {
                 const savings = Math.round(((d.retailPrice - d.rentPrice) / d.retailPrice) * 100);
+                const stats = getDressRatingStats(d.id);
+                const badgeText = d.isSellerListed ? "New Seller Listing" : (d.listingType === "sale" ? "For Sale Only" : (d.listingType === "both" ? "Rent or Buy" : d.condition));
                 return `
-                <article class="group bg-white rounded-3xl overflow-hidden border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+                <article class="group bg-white rounded-3xl overflow-hidden border border-roseGold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
                     <div class="relative aspect-[4/5] bg-gradient-to-br ${d.gradient} overflow-hidden">
                         <img src="${d.image}" alt="${d.title}" loading="lazy"
                              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
                              onerror="this.style.opacity='0'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/70 via-transparent to-transparent"></div>
-                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-emeraldDeep/85 backdrop-blur-sm text-goldLight text-[11px] font-semibold border border-gold/35">
-                            ${d.condition}
+                        <div class="absolute inset-0 bg-gradient-to-t from-wineDeep/75 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full ${d.isSellerListed ? 'bg-gold text-wineDeep font-bold' : 'bg-wineDeep/85 text-goldLight font-semibold'} backdrop-blur-sm text-[11px] border border-gold/35">
+                            ${badgeText}
                         </span>
-                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-gold text-emeraldDeep text-[11px] font-bold">
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-gold text-wineDeep text-[11px] font-bold">
                             Save ${savings}%
                         </span>
                         <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-ivory text-xs">
                             <span class="font-semibold tracking-wider uppercase text-goldLight">${d.brand}</span>
-                            <span class="bg-black/40 px-2.5 py-0.5 rounded-full backdrop-blur-sm">${d.sizes.join(" · ")}</span>
+                            <span class="bg-black/45 px-2.5 py-0.5 rounded-full backdrop-blur-sm">★ ${stats.avg} (${stats.count})</span>
                         </div>
                     </div>
 
                     <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div>
-                            <p class="text-[11px] text-slate-500 font-medium mb-1">${d.category}</p>
-                            <h3 class="font-serif text-xl font-bold text-emeraldRoyal leading-snug">${d.title}</h3>
-                            <div class="mt-3 flex items-baseline gap-2.5">
-                                <span class="text-lg font-bold text-emeraldRoyal">${formatPKR(d.rentPrice)}</span>
-                                <span class="text-xs text-slate-500">/ 3 Days</span>
-                                <span class="text-xs line-through text-rose-500/85 ml-auto">${formatPKR(d.retailPrice)}</span>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <p class="text-[11px] text-charcoal/60 font-medium">${d.category}</p>
+                                <span class="text-[11px] font-bold text-amber-600">★ ${stats.avg} <span class="text-charcoal/50 font-normal">(${stats.count})</span></span>
                             </div>
-                            <p class="text-[11px] text-slate-500 mt-1">Refundable Deposit: <span class="font-semibold text-slate-700">${formatPKR(d.deposit)}</span></p>
+                            <h3 class="font-serif text-xl font-bold text-wineRoyal leading-snug">${d.title}</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="text-lg font-bold text-wineRoyal">${d.listingType === "sale" ? formatPKR(d.sellPrice) : formatPKR(d.rentPrice)}</span>
+                                <span class="text-xs text-charcoal/60">${d.listingType === "sale" ? "Buy Price" : "/ 3 Days"}</span>
+                                <span class="text-xs line-through text-rose-700/80 ml-auto">${formatPKR(d.retailPrice)}</span>
+                            </div>
+                            <p class="text-[11px] text-charcoal/60 mt-1">${d.listingType === "sale" ? `Sizes: ${d.sizes.join(", ")}` : `Refundable Deposit: <span class="font-semibold text-charcoal">${formatPKR(d.deposit)}</span>`}</p>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gold/15">
-                            <button onclick="openDetailsModal(${d.id})" class="py-2.5 px-3 rounded-xl bg-emeraldRoyal text-ivory text-xs font-semibold hover:bg-emeraldSoft transition">
-                                View Details
+                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-roseGold/15">
+                            <button onclick="openDetailsModal(${d.id})" class="py-2.5 px-3 rounded-xl bg-wineRoyal text-ivory text-xs font-semibold hover:bg-wineSoft transition">
+                                View & Review
                             </button>
-                            <button onclick="openTryOnWithDress(${d.id})" class="py-2.5 px-3 rounded-xl bg-goldPale text-emeraldRoyal border border-gold/40 text-xs font-semibold hover:bg-gold/25 transition flex items-center justify-center gap-1">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
-                                Virtual Try-On
+                            <button onclick="openTryOnWithDress(${d.id})" class="py-2.5 px-3 rounded-xl bg-goldPale text-wineRoyal border border-roseGold/40 text-xs font-semibold hover:bg-roseGold/20 transition flex items-center justify-center gap-1">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-roseGold"></i>
+                                Try On AI
                             </button>
                         </div>
                     </div>
@@ -1079,14 +1781,30 @@
             document.getElementById("modalDeposit").textContent = formatPKR(dress.deposit);
             document.getElementById("modalFabric").textContent = dress.fabric;
 
+            const sellRow = document.getElementById("modalSellRow");
+            if (dress.sellPrice > 0 && (dress.listingType === "sale" || dress.listingType === "both")) {
+                sellRow.classList.remove("hidden");
+                sellRow.classList.add("flex");
+                document.getElementById("modalSellFee").textContent = formatPKR(dress.sellPrice);
+            } else {
+                sellRow.classList.add("hidden");
+                sellRow.classList.remove("flex");
+            }
+
+            document.getElementById("modalDurationBlock").classList.toggle("hidden", dress.listingType === "sale");
             updateModalPriceDisplay();
             renderModalSizes();
+            setReviewStars(5);
+            renderModalReviews(dress.id);
 
             document.getElementById("modalTryOnBtn").onclick = () => {
                 closeDetailsModal();
                 openTryOnWithDress(dress.id);
             };
             document.getElementById("modalAddBagBtn").onclick = () => addToBagFromModal();
+            document.getElementById("modalAddBagBtn").innerHTML = dress.listingType === "sale"
+                ? `<i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i> Add Purchase to Bag`
+                : `<i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i> Add to Rental Bag`;
 
             document.getElementById("detailsModal").classList.remove("hidden");
             lucide.createIcons();
@@ -1101,21 +1819,23 @@
             const b3 = document.getElementById("dur3Btn");
             const b5 = document.getElementById("dur5Btn");
             b3.className = days === 3
-                ? "py-2.5 px-3 rounded-xl border-2 border-emeraldRoyal bg-emeraldRoyal text-ivory text-sm font-semibold transition"
-                : "py-2.5 px-3 rounded-xl border-2 border-gold/30 bg-white text-emeraldRoyal text-sm font-semibold transition";
+                ? "py-2.5 px-3 rounded-xl border-2 border-wineRoyal bg-wineRoyal text-ivory text-sm font-semibold transition"
+                : "py-2.5 px-3 rounded-xl border-2 border-roseGold/30 bg-white text-wineRoyal text-sm font-semibold transition";
             b5.className = days === 5
-                ? "py-2.5 px-3 rounded-xl border-2 border-emeraldRoyal bg-emeraldRoyal text-ivory text-sm font-semibold transition"
-                : "py-2.5 px-3 rounded-xl border-2 border-gold/30 bg-white text-emeraldRoyal text-sm font-semibold transition";
+                ? "py-2.5 px-3 rounded-xl border-2 border-wineRoyal bg-wineRoyal text-ivory text-sm font-semibold transition"
+                : "py-2.5 px-3 rounded-xl border-2 border-roseGold/30 bg-white text-wineRoyal text-sm font-semibold transition";
             updateModalPriceDisplay();
         }
 
         function getCalculatedRent(dress, days) {
-            return days === 5 ? Math.round(dress.rentPrice * 1.35) : dress.rentPrice;
+            return days === 5 ? Math.round(dress.rentPrice * 1.4) : dress.rentPrice;
         }
 
         function updateModalPriceDisplay() {
-            const fee = getCalculatedRent(activeModalDress, modalDuration);
-            document.getElementById("modalRentFee").textContent = `${formatPKR(fee)} (${modalDuration} Days)`;
+            const fee = activeModalDress.listingType === "sale" ? activeModalDress.sellPrice : getCalculatedRent(activeModalDress, modalDuration);
+            document.getElementById("modalRentFee").textContent = activeModalDress.listingType === "sale"
+                ? `${formatPKR(fee)} (Purchase)`
+                : `${formatPKR(fee)} (${modalDuration} Days)`;
         }
 
         function renderModalSizes() {
@@ -1123,7 +1843,7 @@
             container.innerHTML = activeModalDress.sizes.map(sz => {
                 const active = sz === modalSelectedSize;
                 return `<button onclick="selectModalSize('${sz}')" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${
-                    active ? "bg-emeraldRoyal text-ivory border-emeraldRoyal" : "bg-white text-emeraldRoyal border-gold/35 hover:bg-goldPale"
+                    active ? "bg-wineRoyal text-ivory border-wineRoyal" : "bg-white text-wineRoyal border-roseGold/35 hover:bg-goldPale"
                 }">${sz}</button>`;
             }).join("");
         }
@@ -1138,7 +1858,8 @@
         // ===========================
         function addToBagFromModal() {
             if (!activeModalDress) return;
-            const rentFee = getCalculatedRent(activeModalDress, modalDuration);
+            const isSale = activeModalDress.listingType === "sale";
+            const fee = isSale ? activeModalDress.sellPrice : getCalculatedRent(activeModalDress, modalDuration);
             bag.push({
                 uid: Date.now(),
                 id: activeModalDress.id,
@@ -1146,13 +1867,13 @@
                 title: activeModalDress.title,
                 image: activeModalDress.image,
                 size: modalSelectedSize,
-                duration: modalDuration,
-                rentFee,
-                deposit: activeModalDress.deposit
+                duration: isSale ? 0 : modalDuration,
+                rentFee: fee,
+                deposit: isSale ? 0 : activeModalDress.deposit
             });
             updateBagUI();
             closeDetailsModal();
-            showToast(`${activeModalDress.title} added to your Rental Bag!`);
+            showToast(`${activeModalDress.title} added to your Bag!`);
             toggleBagDrawer(true);
         }
 
@@ -1167,22 +1888,22 @@
 
             if (bag.length === 0) {
                 list.innerHTML = `
-                <div class="text-center py-16 text-slate-500">
-                    <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-gold/60 mb-3"></i>
-                    <p class="font-serif text-lg text-emeraldRoyal font-semibold">Your bag is empty</p>
+                <div class="text-center py-16 text-charcoal/60">
+                    <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-roseGold/60 mb-3"></i>
+                    <p class="font-serif text-lg text-wineRoyal font-semibold">Your bag is empty</p>
                     <p class="text-xs mt-1">Explore our bridal & festive collection to reserve your look.</p>
                 </div>`;
             } else {
                 list.innerHTML = bag.map(item => `
-                <div class="flex gap-3 p-3 rounded-2xl bg-white border border-gold/25 shadow-sm">
-                    <img src="${item.image}" class="w-16 h-20 object-cover rounded-xl bg-emeraldRoyal" alt="${item.title}" onerror="this.style.opacity='0'">
+                <div class="flex gap-3 p-3 rounded-2xl bg-white border border-roseGold/25 shadow-sm">
+                    <img src="${item.image}" class="w-16 h-20 object-cover rounded-xl bg-wineRoyal" alt="${item.title}" onerror="this.style.opacity='0'">
                     <div class="flex-1 min-w-0">
-                        <p class="text-[10px] uppercase tracking-wider text-gold font-bold">${item.brand}</p>
-                        <h4 class="font-serif text-sm font-bold text-emeraldRoyal truncate">${item.title}</h4>
-                        <p class="text-[11px] text-slate-500">Size: ${item.size} • ${item.duration} Days</p>
+                        <p class="text-[10px] uppercase tracking-wider text-roseGold font-bold">${item.brand}</p>
+                        <h4 class="font-serif text-sm font-bold text-wineRoyal truncate">${item.title}</h4>
+                        <p class="text-[11px] text-charcoal/60">Size: ${item.size} • ${item.duration === 0 ? "Purchase" : item.duration + " Days"}</p>
                         <div class="flex items-center justify-between mt-1.5">
-                            <span class="text-xs font-bold text-emeraldRoyal">${formatPKR(item.rentFee)}</span>
-                            <button onclick="removeFromBag(${item.uid})" class="text-[11px] text-rose-600 hover:underline font-medium">Remove</button>
+                            <span class="text-xs font-bold text-wineRoyal">${formatPKR(item.rentFee)}</span>
+                            <button onclick="removeFromBag(${item.uid})" class="text-[11px] text-rose-700 hover:underline font-medium">Remove</button>
                         </div>
                     </div>
                 </div>`).join("");
@@ -1221,73 +1942,6 @@
         }
 
         // ===========================
-        // LIST YOUR DRESS (LIVE ADD)
-        // ===========================
-        function openListDressModal() {
-            document.getElementById("listDressModal").classList.remove("hidden");
-        }
-
-        function closeListDressModal() {
-            document.getElementById("listDressModal").classList.add("hidden");
-        }
-
-        function autoSuggestRental(retail) {
-            const val = Number(retail);
-            if (val > 0) {
-                const suggested = Math.round((val * 0.08) / 500) * 500;
-                document.getElementById("listRent").value = suggested;
-                document.getElementById("rentSuggestionHint").textContent = `Auto-suggested (~8%): ${formatPKR(suggested)}`;
-            }
-        }
-
-        function previewListPhoto(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                listPhotoDataUrl = ev.target.result;
-                document.getElementById("listPhotoPreview").src = listPhotoDataUrl;
-                document.getElementById("listPhotoPreviewWrap").classList.remove("hidden");
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function submitListedDress(e) {
-            e.preventDefault();
-            const brand = document.getElementById("listBrand").value;
-            const category = document.getElementById("listCategory").value;
-            const title = document.getElementById("listTitle").value.trim();
-            const retailPrice = Number(document.getElementById("listRetail").value);
-            const rentPrice = Number(document.getElementById("listRent").value);
-            const condition = document.getElementById("listCondition").value;
-            const fabric = document.getElementById("listFabric").value.trim() || "Hand-embroidered designer couture piece.";
-
-            const newDress = {
-                id: Date.now(),
-                brand,
-                title,
-                category,
-                retailPrice,
-                rentPrice,
-                deposit: Math.round(rentPrice * 1.25 / 1000) * 1000,
-                sizes: ["S", "M", "Custom"],
-                condition,
-                fabric,
-                gradient: "from-emeraldRoyal via-amber-800 to-emeraldDeep",
-                image: listPhotoDataUrl || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
-            };
-
-            DRESSES.unshift(newDress);
-            document.getElementById("listDressForm").reset();
-            document.getElementById("listPhotoPreviewWrap").classList.add("hidden");
-            listPhotoDataUrl = null;
-            closeListDressModal();
-            resetFilters();
-            switchSection("explore");
-            showToast(`"${title}" is now live in the Pehnao Catalog!`);
-        }
-
-        // ===========================
         // AI VIRTUAL TRY-ON STUDIO (CANVAS)
         // ===========================
         const canvas = document.getElementById("tryOnCanvas");
@@ -1318,10 +1972,10 @@
         function updateTryOnMeta() {
             document.getElementById("tryOnSelectedMeta").innerHTML = `
                 <div>
-                    <span class="font-bold text-emeraldRoyal">${tryOnDressObj.brand}</span>
-                    <span class="text-slate-600 ml-1">${tryOnDressObj.category}</span>
+                    <span class="font-bold text-wineRoyal">${tryOnDressObj.brand}</span>
+                    <span class="text-charcoal/65 ml-1">${tryOnDressObj.category}</span>
                 </div>
-                <span class="font-bold text-emeraldRoyal">${formatPKR(tryOnDressObj.rentPrice)} / 3d</span>
+                <span class="font-bold text-wineRoyal">${formatPKR(tryOnDressObj.rentPrice)} / 3d</span>
             `;
         }
 
@@ -1401,24 +2055,20 @@
 
         function drawDemoBackdrop() {
             const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            g.addColorStop(0, "#F5EFE2");
-            g.addColorStop(1, "#E5D8BC");
+            g.addColorStop(0, "#FFF4EE");
+            g.addColorStop(1, "#F0DCD2");
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Subtle luxury arch frame
-            ctx.strokeStyle = "rgba(201, 162, 39, 0.35)";
+            ctx.strokeStyle = "rgba(200, 138, 101, 0.35)";
             ctx.lineWidth = 3;
             ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-            // Minimal mannequin silhouette
             ctx.save();
-            ctx.fillStyle = "rgba(10, 54, 34, 0.14)";
-            // Head
+            ctx.fillStyle = "rgba(74, 25, 44, 0.14)";
             ctx.beginPath();
             ctx.arc(360, 140, 48, 0, Math.PI * 2);
             ctx.fill();
-            // Neck & Shoulders
             ctx.beginPath();
             ctx.moveTo(335, 190);
             ctx.lineTo(385, 190);
@@ -1431,7 +2081,7 @@
             ctx.closePath();
             ctx.fill();
 
-            ctx.fillStyle = "rgba(10, 54, 34, 0.45)";
+            ctx.fillStyle = "rgba(74, 25, 44, 0.5)";
             ctx.font = "600 18px Plus Jakarta Sans, sans-serif";
             ctx.textAlign = "center";
             ctx.fillText("Demo Silhouette • Upload Your Photo for Personal Preview", 360, 825);
@@ -1442,7 +2092,6 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             if (tryOnUserImg) {
-                // Cover-fit user image
                 const ratio = Math.max(canvas.width / tryOnUserImg.width, canvas.height / tryOnUserImg.height);
                 const w = tryOnUserImg.width * ratio;
                 const h = tryOnUserImg.height * ratio;
@@ -1461,16 +2110,14 @@
                 const drawX = tryOnState.x - baseW / 2;
                 const drawY = tryOnState.y - baseH / 2;
 
-                // Soft feathered rounded card clip for elegant overlay
                 ctx.beginPath();
                 ctx.roundRect(drawX, drawY, baseW, baseH, 36);
                 ctx.clip();
                 ctx.drawImage(tryOnDressImg, drawX, drawY, baseW, baseH);
                 ctx.restore();
 
-                // Gold border highlight
                 ctx.save();
-                ctx.strokeStyle = "rgba(201, 162, 39, 0.55)";
+                ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
                 ctx.lineWidth = 2;
                 ctx.setLineDash([6, 6]);
                 ctx.beginPath();
@@ -1480,7 +2127,6 @@
             }
         }
 
-        // Pointer Drag Handling for Canvas
         function getCanvasPoint(e) {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -1521,7 +2167,6 @@
         }, { passive: true });
         window.addEventListener("touchend", () => tryOnState.dragging = false);
 
-        // Simulated AI Fit & Drape Preview
         function runAiFitPreview() {
             const overlay = document.getElementById("aiScanOverlay");
             const result = document.getElementById("aiFitResult");
@@ -1535,7 +2180,7 @@
                 const recSize = sizes[Math.floor(Math.random() * sizes.length)];
                 document.getElementById("aiMatchScore").textContent = `${score}% Silhouette Match`;
                 document.getElementById("aiFitNote").textContent =
-                    `Recommended Size: ${recSize} — The ${tryOnDressObj.brand} drape complements your posture nicely. For best fit, our karigar offers complimentary temporary basting alterations prior to dispatch.`;
+                    `Recommended Size: ${recSize} — The ${tryOnDressObj.brand} drape complements your posture nicely. Complimentary temporary basting alterations available prior to dispatch.`;
                 result.classList.remove("hidden");
                 showToast("AI Fit & Drape Analysis Complete!");
             }, 1900);
@@ -1557,10 +2202,11 @@
             }
         }
 
-        // Initial Boot
         window.onload = () => {
+            loadPersistedData();
             renderCategoryPills();
             renderCatalog();
+            renderRequestsBoard();
             updateBagUI();
             loadDressOverlayImage(DRESSES[0].image);
             lucide.createIcons();
